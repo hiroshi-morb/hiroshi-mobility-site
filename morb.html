@@ -106,7 +106,7 @@
           <h1>動きを学ぶ、<br>動きが分かる、<br>動きを選べる。</h1>
           <p class="lead">morb（モーブ）は、モビリティコーチ・ヒロシが主宰するオンラインコミュニティです。毎朝のモビリティを通して、自分の身体を知り、自分で整えられる習慣をつくります。</p>
           <a class="btn" href="https://mosh.jp/services/323421?openExternalBrowser=1" target="_blank" rel="noopener">morbに入会する</a>
-          <span class="btn-note">ライトプラン 月額2,000円（税込）・いつでも解約できます<br>初月無料クーポン実施中：入会時にコード「<strong>nenmatu</strong>」を入力（2026年12月31日 23:59まで）</span>
+          <span class="btn-note">ライトプラン 月額2,000円（税込）・いつでも解約できます<span class="coupon" data-until="2027-01-01T00:00:00+09:00"><br>初月無料クーポン実施中：入会時にコード「<strong>nenmatu</strong>」を入力（2026年12月31日 23:59まで）</span></span>
         </div>
         <img src="images/morb/morb1.jpg" width="1200" height="1200" alt="morb 毎朝のモビリティで体内時計と動きを整える動画配信サービス。解剖学に基づいた内容をわかりやすく解説。だから、「出来てるか不安…」にならない。“動き方がわかる”だから変われる。">
       </div>
@@ -228,7 +228,7 @@
         <a class="btn" href="https://mosh.jp/services/323421?openExternalBrowser=1" target="_blank" rel="noopener">入会ページへ進む</a>
         <span class="btn-note">お申し込み・お支払いは外部サービス「MOSH」で行います</span>
       </div>
-      <p style="font-size:14px;margin-top:16px"><strong>初月無料クーポン実施中</strong>（2026年12月31日 23:59まで）<br>お申し込みの際に、クーポンコード「<strong>nenmatu</strong>」を入力してください。</p>
+      <p class="coupon" data-until="2027-01-01T00:00:00+09:00" style="font-size:14px;margin-top:16px"><strong>初月無料クーポン実施中</strong>（2026年12月31日 23:59まで）<br>お申し込みの際に、クーポンコード「<strong>nenmatu</strong>」を入力してください。</p>
     </div>
   </section>
 
@@ -245,7 +245,7 @@
         <summary>身体がとても硬いのですが、ついていけますか？</summary>
         <p>はい。モビリティは「自分自身の動かし方説明書」のようなもの。今の自分の状態から始められます。</p>
       </details>
-      <details>
+      <details class="coupon" data-until="2027-01-01T00:00:00+09:00">
         <summary>初月無料クーポンはどう使いますか？</summary>
         <p>MOSHの入会ページでお申し込みの際に、クーポンコード「nenmatu」を入力してください（自動では適用されません）。2026年12月31日 23:59まで使えます。</p>
       </details>
@@ -272,5 +272,9 @@
 </main>
 
 <footer>© HIROSHI MOBILITY / morb</footer>
+<script>
+// 期限つきの記載（初月無料クーポンなど）を、data-until の日時（日本時間）を過ぎたら非表示にする
+(function(){var now=Date.now();document.querySelectorAll('[data-until]').forEach(function(el){if(now>=Date.parse(el.getAttribute('data-until')))el.remove();});})();
+</script>
 </body>
 </html>
