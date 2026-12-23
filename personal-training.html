@@ -37,7 +37,7 @@ h3{font-size:19px;margin:0 0 6px;font-weight:700}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--sun);color:#1b0d08;font-weight:700;text-decoration:none;width:fit-content}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
-.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig{position:relative;min-height:clamp(420px,46vw,620px)}.fig>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 22%}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
 .stats div{background:var(--card);padding:18px 16px}
 .stats b{display:block;font-size:clamp(26px,3vw,34px);color:var(--sea);font-weight:900;line-height:1.2;white-space:nowrap}
@@ -69,11 +69,8 @@ ul.check li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;h
 .trial ul{margin:0;padding-left:1.2em}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
-@keyframes rise{from{transform:translateY(24px)}to{transform:none}}
-#sun{animation:rise 2.4s ease-out both}
-@media (prefers-reduced-motion:reduce){#sun{animation:none}}
 @media(max-width:900px){.plans,.grid3{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.trial,.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:240px;order:-1}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:320px;order:-1}}
 </style>
 </head>
 <body>
@@ -96,34 +93,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <a class="btn ghost" href="#price">料金を見る</a>
     </div>
   </div>
-  <div class="fig" aria-hidden="true">
-    <svg id="scene" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b5563"/><stop offset=".65" stop-color="#5fa8a8"/><stop offset="1" stop-color="#ffc9a8"/></linearGradient>
-        <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7a83"/><stop offset="1" stop-color="#0b5563"/></linearGradient>
-        <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e6cf"/><stop offset="1" stop-color="#e1cfae"/></linearGradient>
-      </defs>
-      <rect width="600" height="420" fill="url(#sky)"/>
-      <g id="sun"><circle cx="420" cy="230" r="70" fill="#ff6b4a"/><circle cx="420" cy="230" r="92" fill="#ff6b4a" opacity=".18"/></g>
-      <path d="M60 262 C120 210 170 200 215 222 C240 232 262 248 300 262 Z" fill="#0d4651"/>
-      <path d="M150 222 C170 214 190 214 205 220" stroke="#5fa8a8" stroke-width="2" fill="none" opacity=".6"/>
-      <rect y="258" width="600" height="80" fill="url(#w1)"/>
-      <path d="M0 290 Q50 280 100 290 T200 290 T300 290 T400 290 T500 290 T600 290" stroke="#bfe3e0" stroke-width="2" fill="none" opacity=".55"/>
-      <path d="M0 312 Q60 300 120 312 T240 312 T360 312 T480 312 T600 312" stroke="#bfe3e0" stroke-width="2" fill="none" opacity=".4"/>
-      <path d="M0 336 C120 316 220 344 330 330 C440 316 520 330 600 322 L600 420 L0 420 Z" fill="url(#sand)"/>
-      <path d="M0 336 C120 316 220 344 330 330 C440 316 520 330 600 322" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/>
-      <ellipse cx="300" cy="392" rx="70" ry="7" fill="#b69e78" opacity=".5"/>
-      <!-- 深いランジでストレッチする人物 -->
-      <g fill="#10282d" stroke="#10282d" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="296" cy="300" r="11" stroke="none"/>
-        <path d="M294 312 L288 352" stroke-width="13" fill="none"/>
-        <path d="M288 352 L330 362 L336 392" stroke-width="10" fill="none"/>
-        <path d="M288 352 L252 380 L230 392" stroke-width="10" fill="none"/>
-        <path d="M294 320 L318 296 L330 262" stroke-width="7" fill="none"/>
-        <path d="M292 322 L270 300 L262 266" stroke-width="7" fill="none"/>
-      </g>
-    </svg>
-  </div>
+  <div class="fig"><img src="images/personal-training-hero.jpg" alt="床で横に大きく脚を開く動きを行う方を、そばで見守り指導するヒロシ"></div>
 </header>
 
 <section class="band" id="about">
