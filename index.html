@@ -96,7 +96,8 @@ ul.track li::before{content:"";position:absolute;left:4px;top:28px;width:10px;he
 /* About */
 .about{background:var(--sea);color:#fff;border-top:0}
 .about .label{color:#bfe3e0}
-.about .two{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:center}
+.about .two{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:start}
+.about .photo{position:sticky;top:96px}
 .about .photo{position:relative}
 .about .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
 .about .photo .tbc{position:absolute;left:12px;top:12px}
@@ -104,6 +105,10 @@ ul.track li::before{content:"";position:absolute;left:4px;top:28px;width:10px;he
 .about .role{color:#bfe3e0;margin:0 0 24px}
 .about p{color:#e8f0ef}
 .about .tbc,.about p.note{color:var(--warn-ink)}
+.about p.ask{font-size:clamp(20px,2.4vw,26px);font-weight:900;color:#fff;margin:40px 0 20px;padding-top:32px;border-top:1px solid rgba(255,255,255,.25)}
+.about p.ask span,.about p.invite span{display:inline-block}
+.about p.invite{font-size:clamp(18px,2vw,22px);font-weight:900;color:#fff;margin-top:8px}
+.about p.invite::before{content:"";display:inline-block;width:28px;height:2px;background:var(--sun);vertical-align:middle;margin-right:12px}
 
 /* Instagram */
 .insta-box{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;margin-top:12px}
@@ -134,7 +139,7 @@ footer .name{font-weight:900;color:#fff;font-size:16px;letter-spacing:.04em}
  ul.track{grid-template-columns:minmax(0,1fr)}
  .scroll{display:none}
  .contact-list li{grid-template-columns:minmax(0,1fr)}
- .about .photo{max-width:360px}
+ .about .photo{max-width:360px;position:static}
  nav.site .links{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:0 18px;white-space:nowrap}
  nav.site .wrap{padding-top:8px}
  .hero{min-height:auto;padding:72px 0 96px}
@@ -143,7 +148,6 @@ footer .name{font-weight:900;color:#fff;font-size:16px;letter-spacing:.04em}
 </head>
 <body>
 
-<div class="draftbar">下書き（初版）です。黄色の「要確認」は確認待ちの箇所です。公開前にこのバーとマーカーを削除します。</div>
 
 <nav class="site" aria-label="サイト内">
  <div class="wrap">
@@ -272,7 +276,14 @@ footer .name{font-weight:900;color:#fff;font-size:16px;letter-spacing:.04em}
    <p>モビリティを専門とするフィットネスコーチ。解剖学・生体力学の知識をもとに、関節の可動性や身体のコントロール能力を高める「モビリティ」を指導しています。単に筋肉を鍛えるだけでなく、身体本来の機能を引き出し、年齢を重ねても自由に動ける身体づくりをサポートしています。</p>
    <p>運動初心者からアスリートまで数千回のトレーニング指導を行い、湘南とオンラインで、英語・日本語どちらでもセッションを行っています。Instagramではモビリティや身体の動かし方を発信し、オンラインコミュニティ「morb」の運営や、レッスン・イベントの企画など、モビリティを日常に広げる活動にも取り組んでいます。</p>
    <p>「身体づくりは、動きづくりから」をコンセプトに、運動が苦手な方からアクティブなライフスタイルを楽しみたい方まで、幅広い方の健康と身体機能の向上をサポートしています。</p>
-   <p class="note">要確認：本文はNotion「自分について」の「トレーナーとしての経歴」をもとにしています。モータスワークスの「About MASA」のように、経歴（学んだこと・師事した人・これまでの仕事など）を加える場合は、内容を教えてください。こちらで経歴を書き足すことはしていません。</p>
+   <p class="ask"><span>最後に、</span><span>夢中で身体を動かしたのは</span><span>いつですか？</span></p>
+   <p>床を転がる。ぶら下がる。バランスを崩して、笑いながらもう一度やってみる。子どもの頃は、回数もカロリーも数えずに、ただ動くことを楽しんでいたはずです。</p>
+   <p>その感覚を、大人になった今、もう一度取り戻せるとしたら。</p>
+   <p>海外には、動くことそのものを学び、探求し、仲間と楽しむ「ムーブメントカルチャー」が広がっています。僕はこの文化を日本にも広めていきたいと思っています。</p>
+   <p>思い描いているのは、公園や海辺で、年齢も運動経験も違う人たちが、当たり前のように一緒に動いて遊んでいる風景です。「運動は苦手」と言っていた人が、昨日できなかった動きに、今日夢中になっている。そんな日常です。</p>
+   <p>僕自身も、ひとりのムーブメントプラクティショナー（実践者）として、日々練習を重ねている途中です。教える人である前に、学び続ける人でいたい。</p>
+   <p>もし運動が苦手と思っていたり、身体を痛めてしまうような動き方をしている場合は、まだ自分に合った動きを見つけられていないだけなのかもしれません。</p>
+   <p class="invite"><span>その動きを、</span><span>一緒に探しに行きませんか？</span></p>
   </div>
  </div>
 </section>
