@@ -7,8 +7,10 @@
 <meta name="description" content="モビリティコーチ・ヒロシが主宰するオンラインコミュニティmorb。毎朝5:30のモビリティライブ配信とアーカイブで、自分の身体を知り、自分で整える習慣をつくります。">
 <style>
   :root{
-    --ink:#1f2a2e; --sub:#5b6a6f; --bg:#f7f5f0; --card:#ffffff;
-    --accent:#2f6f6a; --accent-2:#e9f1ef; --line:#e2ddd3; --warn:#fff3c4; --warn-ink:#7a5a00;
+    /* morbのブランドカラー（Notion「ブランディング」）: オレンジ #d0623d・緑 #2e6a4f・ベージュ #f1ead8・深緑 #1b3f38 */
+    --ink:#1b3f38; --sub:#4f5f5a; --bg:#fbf9f4; --card:#ffffff;
+    --accent:#2e6a4f; --accent-2:#e3ede7; --orange:#d0623d; --deep:#1b3f38; --line:#e3dccb;
+    --sec-white:#fbf9f4; --sec-gray:#eeefeb; --sec-beige:#f1ead8;
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
@@ -24,11 +26,17 @@
   .hero .eyebrow{font-size:13px;letter-spacing:.2em;color:var(--accent);font-weight:700}
   .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.4;margin:16px 0 20px}
   .hero p.lead{color:var(--sub);max-width:620px;margin:0 auto 32px}
-  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:16px 36px;border-radius:999px;font-size:16px}
+  .btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:15px 36px;border-radius:999px;font-size:19px}
+  .btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   .btn:hover{opacity:.9}
   .btn-note{display:block;font-size:12px;color:var(--sub);margin-top:10px}
 
-  section{padding:64px 0;border-top:1px solid var(--line)}
+  section{padding:64px 0}
+  /* 隣り合うセクションは背景色を分ける: ベージュ→オフホワイト→ライトグレー→ベージュ…、最後は深緑 */
+  .hero{background:var(--sec-beige)}
+  main>section:nth-of-type(3n+1){background:var(--sec-white)}
+  main>section:nth-of-type(3n+2){background:var(--sec-gray)}
+  main>section:nth-of-type(3n){background:var(--sec-beige)}
   section h2{font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;line-height:1.5}
   section .kicker{font-size:12px;letter-spacing:.2em;color:var(--accent);font-weight:700}
   .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:28px}
@@ -41,7 +49,7 @@
   ul.check li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line)}
   ul.check li::before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
 
-  .price{background:var(--card);border:2px solid var(--accent);border-radius:18px;padding:32px;max-width:520px;margin:28px auto 0;text-align:center}
+  .price{background:var(--card);border:2px solid var(--orange);border-radius:18px;padding:32px;max-width:520px;margin:28px auto 0;text-align:center}
   .price .plan{font-weight:700;color:var(--accent)}
   .price .yen{font-size:44px;font-weight:700;margin:6px 0}
   .price .yen small{font-size:16px;font-weight:400;color:var(--sub)}
@@ -55,13 +63,14 @@
   details summary{cursor:pointer;font-weight:700}
   details p{margin:10px 0 0;color:var(--sub);font-size:15px}
 
-  .final{text-align:center;background:var(--accent);color:#fff}
+  main>section.final{text-align:center;background:var(--deep);color:#fff}
   .final h2{color:#fff}
   .final p{opacity:.9}
-  .final .btn{background:#fff;color:var(--accent)}
-  .final .btn-note{color:#dfeceb}
+  .final .btn{background:var(--orange);color:#fff}
+  .final a:focus-visible{outline-color:#fff}
+  .final .btn-note{color:#d9e4df}
 
-  footer{padding:32px 0;font-size:13px;color:var(--sub);text-align:center}
+  footer{padding:32px 0;font-size:13px;color:var(--sub);text-align:center;background:var(--sec-white)}
 
 
   /* 画像（入会ページと同じ紹介画像 morb1〜7） */
@@ -75,7 +84,7 @@
     .gallery figure{flex:0 0 82%;scroll-snap-align:center}}
   .gallery figure{margin:0;position:relative}
   .gallery img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block;background:#fff}
-  .gallery .no{position:absolute;top:10px;left:10px;background:rgba(31,42,46,.75);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+  .gallery .no{position:absolute;top:10px;left:10px;background:rgba(27,63,56,.82);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
   .gallery-hint{font-size:12px;color:var(--sub);margin-top:8px}
   .profile img.face{width:140px;height:140px;border-radius:50%;object-fit:cover;flex-shrink:0}
 

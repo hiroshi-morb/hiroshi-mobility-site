@@ -10,9 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* 方針: MOSHのような余白の多いシンプルな構成 + MOTUS WORKSのような「理念→サービス→代表紹介」の流れ。
-   配色はパーソナルトレーニングページと共通（海の青緑 #0b5563・朝日のコーラル #ff6b4a・Zen Kaku Gothic New）。 */
+   配色はヒロシさんのブランドカラー（hiroshimobility.com と同じ系統のネイビー・青・ベージュ）。パーソナルトレーニングページと共通。 */
 :root{
- --bg:#fbfaf7;--ink:#10282d;--sub:#4a6267;--sea:#0b5563;--sea2:#e3eeee;--sun:#ff6b4a;--line:#d7e2e2;--card:#fff;
+ /* ブランドカラー（hiroshimobility.com と同じ系統）: ネイビー #102a35・落ち着いた青 #3f748a・淡い青 #a9cdd8・ベージュ #e8dcc4・オフホワイト #f7f6f2 */
+ --bg:#f7f6f2;--ink:#102a35;--sub:#4d6570;--sea:#386b80;--sea2:#e4edf0;--sun:#c8b08a;--line:#dbe2e4;--card:#fff;
+ --sec-white:#f7f6f2;--sec-gray:#eceff0;--sec-beige:#f2ebdd;--sec-navy:#102a35;--sky:#a9cdd8;--sand:#e8dcc4;
  --warn:#fff3c4;--warn-ink:#6b5000}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -28,13 +30,13 @@ img{max-width:100%;display:block}
 .note{background:var(--warn);color:var(--warn-ink);font-size:13px;border-radius:8px;padding:10px 14px;margin-top:20px;line-height:1.7}
 
 /* 共通メニュー */
-nav.site{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.site{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:60px}
 nav.site .logo{font-weight:900;letter-spacing:.04em;text-decoration:none;margin-right:auto;font-size:17px}
 nav.site .links{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14px}
 nav.site .links a{text-decoration:none;padding:8px 0;color:var(--sub);flex:0 0 auto}
 nav.site .links a:hover,nav.site .links a[aria-current]{color:var(--ink)}
-nav.site .links a[aria-current]{border-bottom:2px solid var(--sun)}
+nav.site .links a[aria-current]{border-bottom:2px solid var(--sea)}
 
 /* ヒーロー */
 .hero{min-height:min(88vh,760px);display:flex;flex-direction:column;justify-content:center;padding:80px 0 60px;position:relative}
@@ -49,7 +51,15 @@ nav.site .links a[aria-current]{border-bottom:2px solid var(--sun)}
 .scroll{position:absolute;right:max(5vw,20px);bottom:80px;font-size:11px;letter-spacing:.3em;color:var(--sub);writing-mode:vertical-rl}
 
 /* セクション共通 */
-section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
+section{padding:clamp(72px,10vw,128px) 0}
+/* 隣り合うセクションは背景色を分ける（オフホワイト→ライトグレー→ベージュ→…、About はネイビー） */
+.hero{background:var(--sec-white)}
+#mission{background:var(--sec-gray)}
+#thought{background:var(--sec-beige)}
+#service{background:var(--sec-white)}
+#record{background:var(--sec-gray)}
+#instagram{background:var(--sec-beige)}
+#contact{background:var(--sec-gray)}
 .label{font-size:12px;letter-spacing:.3em;font-weight:700;color:var(--sea);margin:0 0 20px;display:flex;align-items:center;gap:12px}
 .label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
 h2{font-size:clamp(28px,4.4vw,48px);line-height:1.4;margin:0 0 28px;font-weight:900;letter-spacing:.01em}
@@ -70,7 +80,7 @@ p{margin:0 0 1.2em;max-width:40em}
 /* サービス */
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
 .svc a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.svc a:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,40,45,.08)}
+.svc a:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,42,53,.10)}
 .svc .ph{aspect-ratio:16/9;overflow:hidden;background:var(--sea2)}
 .svc .ph img{width:100%;height:100%;object-fit:cover}
 .svc .tx{padding:24px 24px 28px;display:flex;flex-direction:column;flex:1}
@@ -94,21 +104,22 @@ ul.track li::before{content:"";position:absolute;left:4px;top:28px;width:10px;he
 .src{font-size:12px;color:var(--sub);margin-top:16px}
 
 /* About */
-.about{background:var(--sea);color:#fff;border-top:0}
-.about .label{color:#bfe3e0}
+.about{background:var(--sec-navy);color:#fff}
+.about .label{color:var(--sky)}
+.about .label::before{background:var(--sand)}
 .about .two{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:start}
 .about .photo{position:sticky;top:96px}
 .about .photo{position:relative}
 .about .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
 .about .photo .tbc{position:absolute;left:12px;top:12px}
 .about h2{margin-bottom:8px}
-.about .role{color:#bfe3e0;margin:0 0 24px}
-.about p{color:#e8f0ef}
+.about .role{color:var(--sky);margin:0 0 24px}
+.about p{color:#e6ecee}
 .about .tbc,.about p.note{color:var(--warn-ink)}
 .about p.ask{font-size:clamp(20px,2.4vw,26px);font-weight:900;color:#fff;margin:40px 0 20px;padding-top:32px;border-top:1px solid rgba(255,255,255,.25)}
 .about p.ask span,.about p.invite span{display:inline-block}
 .about p.invite{font-size:clamp(18px,2vw,22px);font-weight:900;color:#fff;margin-top:8px}
-.about p.invite::before{content:"";display:inline-block;width:28px;height:2px;background:var(--sun);vertical-align:middle;margin-right:12px}
+.about p.invite::before{content:"";display:inline-block;width:28px;height:2px;background:var(--sand);vertical-align:middle;margin-right:12px}
 
 /* Instagram */
 .insta-box{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;margin-top:12px}
@@ -117,7 +128,7 @@ ul.track li::before{content:"";position:absolute;left:4px;top:28px;width:10px;he
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--sea);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px}
 .btn:hover{opacity:.9}
 .btn.ghost{background:transparent;color:var(--sea);border:1.5px solid var(--sea)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
 
 /* コンタクト */
 .contact-list{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
@@ -125,7 +136,7 @@ ul.track li::before{content:"";position:absolute;left:4px;top:28px;width:10px;he
 .contact-list b{font-size:18px}
 .contact-list p{margin:2px 0 0;font-size:14px;color:var(--sub)}
 
-footer{background:var(--ink);color:#c9d6d7;font-size:13px;padding:40px 0}
+footer{background:var(--ink);color:#c3d0d5;font-size:13px;padding:40px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer .fl{display:flex;flex-wrap:wrap;gap:6px 20px}
 footer a{text-decoration:none}
@@ -171,8 +182,8 @@ footer .name{font-weight:900;color:#fff;font-size:16px;letter-spacing:.04em}
  </div>
  <span class="scroll" aria-hidden="true">SCROLL</span>
  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 30 Q75 10 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30" stroke="#0b5563" stroke-width="1.5" fill="none" opacity=".35"/>
-  <path d="M0 44 Q100 26 200 44 T400 44 T600 44 T800 44 T1000 44 T1200 44" stroke="#ff6b4a" stroke-width="1.5" fill="none" opacity=".45"/>
+  <path d="M0 30 Q75 10 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30" stroke="#3f748a" stroke-width="1.5" fill="none" opacity=".35"/>
+  <path d="M0 44 Q100 26 200 44 T400 44 T600 44 T800 44 T1000 44 T1200 44" stroke="#c8b08a" stroke-width="1.5" fill="none" opacity=".45"/>
  </svg>
 </header>
 
