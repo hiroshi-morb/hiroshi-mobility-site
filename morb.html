@@ -7,16 +7,16 @@
 <meta name="description" content="モビリティコーチ・ヒロシが主宰するオンラインコミュニティmorb。毎朝5:30のモビリティライブ配信とアーカイブで、自分の身体を知り、自分で整える習慣をつくります。">
 <style>
   :root{
-    /* morbのブランドカラー（Notion「ブランディング」）: オレンジ #d0623d・緑 #2e6a4f・ベージュ #f1ead8・深緑 #1b3f38 */
-    --ink:#1b3f38; --sub:#4f5f5a; --bg:#fbf9f4; --card:#ffffff;
-    --accent:#2e6a4f; --accent-2:#e3ede7; --orange:#d0623d; --deep:#1b3f38; --line:#e3dccb;
-    --sec-white:#fbf9f4; --sec-gray:#eeefeb; --sec-beige:#f1ead8;
+    /* morbのブランドカラー（Notion「ブランディング」）: オレンジ #d0623d・緑 #2e6a4f・ベージュ #f1ead8・深緑 #1b3f38
+       背景色のルール: ニュートラル2色（ライトベージュ・ライトグレー）＋アクセント1色（緑）。ボタン・飾りの色は対象外 */
+    --beige:#f1ead8; --gray:#eceeea; --accent:#2e6a4f; --orange:#d0623d;
+    --ink:#1b3f38; --sub:#4f5f5a; --bg:var(--beige); --card:var(--gray); --line:#d8d6cc;
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
   a{color:var(--accent)}
   .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-  header.site{border-bottom:1px solid var(--line);background:#fff}
+  header.site{border-bottom:1px solid var(--line);background:var(--beige)}
   header.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;min-height:60px;gap:4px 0}
   header.site .logo{font-weight:700;letter-spacing:.08em}
   header.site nav a{margin-left:18px;font-size:14px;text-decoration:none;color:var(--sub)}
@@ -32,18 +32,17 @@
   .btn-note{display:block;font-size:12px;color:var(--sub);margin-top:10px}
 
   section{padding:64px 0}
-  /* 隣り合うセクションは背景色を分ける: ベージュ→オフホワイト→ライトグレー→ベージュ…、最後は深緑 */
-  .hero{background:var(--sec-beige)}
-  main>section:nth-of-type(3n+1){background:var(--sec-white)}
-  main>section:nth-of-type(3n+2){background:var(--sec-gray)}
-  main>section:nth-of-type(3n){background:var(--sec-beige)}
+  /* 隣り合うセクションは背景色を分ける（ベージュ⇔ライトグレーを交互、最後はアクセントの緑）。カードは背景と逆の色 */
+  .hero{background:var(--beige)}
+  main>section:nth-of-type(odd){background:var(--gray);--card:var(--beige)}
+  main>section:nth-of-type(even){background:var(--beige);--card:var(--gray)}
   section h2{font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;line-height:1.5}
   section .kicker{font-size:12px;letter-spacing:.2em;color:var(--accent);font-weight:700}
   .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:28px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
   .card h3{margin:0 0 8px;font-size:18px}
   .card p{margin:0;color:var(--sub);font-size:15px}
-  .num{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--accent-2);color:var(--accent);font-weight:700;margin-bottom:10px}
+  .num{display:inline-block;width:30px;height:30px;line-height:28px;text-align:center;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-weight:700;margin-bottom:10px}
 
   ul.check{list-style:none;padding:0;margin:24px 0 0}
   ul.check li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line)}
@@ -56,21 +55,21 @@
   .price ul{text-align:left;margin:20px 0 24px;padding-left:20px;color:var(--sub);font-size:15px}
 
   .profile{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:24px}
-  .profile .ph{width:140px;height:140px;border-radius:50%;background:var(--accent-2);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:13px;flex-shrink:0}
+  .profile .ph{width:140px;height:140px;border-radius:50%;background:var(--gray);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:13px;flex-shrink:0}
   .profile .tx{flex:1;min-width:260px}
 
   details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:12px}
   details summary{cursor:pointer;font-weight:700}
   details p{margin:10px 0 0;color:var(--sub);font-size:15px}
 
-  main>section.final{text-align:center;background:var(--deep);color:#fff}
+  main>section.final{text-align:center;background:var(--accent);color:#fff}
   .final h2{color:#fff}
   .final p{opacity:.9}
   .final .btn{background:var(--orange);color:#fff}
   .final a:focus-visible{outline-color:#fff}
-  .final .btn-note{color:#d9e4df}
+  .final .btn-note{color:#e3ece7}
 
-  footer{padding:32px 0;font-size:13px;color:var(--sub);text-align:center;background:var(--sec-white)}
+  footer{padding:32px 0;font-size:13px;color:var(--sub);text-align:center;background:var(--gray)}
 
 
   /* 画像（入会ページと同じ紹介画像 morb1〜7） */
@@ -84,7 +83,7 @@
     .gallery figure{flex:0 0 82%;scroll-snap-align:center}}
   .gallery figure{margin:0;position:relative}
   .gallery img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block;background:#fff}
-  .gallery .no{position:absolute;top:10px;left:10px;background:rgba(27,63,56,.82);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+  .gallery .no{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
   .gallery-hint{font-size:12px;color:var(--sub);margin-top:8px}
   .profile img.face{width:140px;height:140px;border-radius:50%;object-fit:cover;flex-shrink:0}
 

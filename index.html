@@ -12,9 +12,11 @@
 /* 方針: MOSHのような余白の多いシンプルな構成 + MOTUS WORKSのような「理念→サービス→代表紹介」の流れ。
    配色はヒロシさんのブランドカラー（hiroshimobility.com と同じ系統のネイビー・青・ベージュ）。パーソナルトレーニングページと共通。 */
 :root{
- /* ブランドカラー（hiroshimobility.com と同じ系統）: ネイビー #102a35・落ち着いた青 #3f748a・淡い青 #a9cdd8・ベージュ #e8dcc4・オフホワイト #f7f6f2 */
- --bg:#f7f6f2;--ink:#102a35;--sub:#4d6570;--sea:#386b80;--sea2:#e4edf0;--sun:#c8b08a;--line:#dbe2e4;--card:#fff;
- --sec-white:#f7f6f2;--sec-gray:#eceff0;--sec-beige:#f2ebdd;--sec-navy:#102a35;--sky:#a9cdd8;--sand:#e8dcc4;
+ /* 背景色のルール: ニュートラル2色（ライトベージュ・ライトグレー）＋アクセント1色（青）。ボタン・飾り・文字の色は対象外。
+    ブランドカラーは hiroshimobility.com と同じ系統（青 #3f748a を文字でも読みやすいよう少し濃くした #386b80） */
+ --beige:#f2ebdd;--gray:#eceff0;--accent:#386b80;
+ --bg:var(--beige);--ink:#102a35;--sub:#4d6570;--sea:var(--accent);--sea2:var(--gray);--sun:#c8b08a;--line:#d9dcd8;--card:var(--gray);
+ --sec-white:var(--beige);--sec-gray:var(--gray);--sec-beige:var(--beige);--sky:#a9cdd8;--sand:#e8dcc4;
  --warn:#fff3c4;--warn-ink:#6b5000}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -30,7 +32,7 @@ img{max-width:100%;display:block}
 .note{background:var(--warn);color:var(--warn-ink);font-size:13px;border-radius:8px;padding:10px 14px;margin-top:20px;line-height:1.7}
 
 /* 共通メニュー */
-nav.site{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.site{position:sticky;top:0;z-index:10;background:rgba(242,235,221,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:60px}
 nav.site .logo{font-weight:900;letter-spacing:.04em;text-decoration:none;margin-right:auto;font-size:17px}
 nav.site .links{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14px}
@@ -52,14 +54,14 @@ nav.site .links a[aria-current]{border-bottom:2px solid var(--sea)}
 
 /* セクション共通 */
 section{padding:clamp(72px,10vw,128px) 0}
-/* 隣り合うセクションは背景色を分ける（オフホワイト→ライトグレー→ベージュ→…、About はネイビー） */
+/* 隣り合うセクションは背景色を分ける（ベージュ⇔ライトグレーを交互、About はアクセントの青） */
 .hero{background:var(--sec-white)}
-#mission{background:var(--sec-gray)}
-#thought{background:var(--sec-beige)}
-#service{background:var(--sec-white)}
-#record{background:var(--sec-gray)}
-#instagram{background:var(--sec-beige)}
-#contact{background:var(--sec-gray)}
+#mission{background:var(--gray)}
+#thought{background:var(--beige)}
+#service{background:var(--gray);--card:var(--beige)}
+#record{background:var(--beige);--card:var(--gray)}
+#instagram{background:var(--gray)}
+#contact{background:var(--beige)}
 .label{font-size:12px;letter-spacing:.3em;font-weight:700;color:var(--sea);margin:0 0 20px;display:flex;align-items:center;gap:12px}
 .label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
 h2{font-size:clamp(28px,4.4vw,48px);line-height:1.4;margin:0 0 28px;font-weight:900;letter-spacing:.01em}
@@ -104,7 +106,7 @@ ul.track li::before{content:"";position:absolute;left:4px;top:28px;width:10px;he
 .src{font-size:12px;color:var(--sub);margin-top:16px}
 
 /* About */
-.about{background:var(--sec-navy);color:#fff}
+.about{background:var(--accent);color:#fff}
 .about .label{color:var(--sky)}
 .about .label::before{background:var(--sand)}
 .about .two{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:start}
@@ -114,7 +116,7 @@ ul.track li::before{content:"";position:absolute;left:4px;top:28px;width:10px;he
 .about .photo .tbc{position:absolute;left:12px;top:12px}
 .about h2{margin-bottom:8px}
 .about .role{color:var(--sky);margin:0 0 24px}
-.about p{color:#e6ecee}
+.about p{color:#f4f6f6}
 .about .tbc,.about p.note{color:var(--warn-ink)}
 .about p.ask{font-size:clamp(20px,2.4vw,26px);font-weight:900;color:#fff;margin:40px 0 20px;padding-top:32px;border-top:1px solid rgba(255,255,255,.25)}
 .about p.ask span,.about p.invite span{display:inline-block}
@@ -136,12 +138,12 @@ ul.track li::before{content:"";position:absolute;left:4px;top:28px;width:10px;he
 .contact-list b{font-size:18px}
 .contact-list p{margin:2px 0 0;font-size:14px;color:var(--sub)}
 
-footer{background:var(--ink);color:#c3d0d5;font-size:13px;padding:40px 0}
+footer{background:var(--gray);color:var(--sub);font-size:13px;padding:40px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer .fl{display:flex;flex-wrap:wrap;gap:6px 20px}
 footer a{text-decoration:none}
 footer a:hover{text-decoration:underline}
-footer .name{font-weight:900;color:#fff;font-size:16px;letter-spacing:.04em}
+footer .name{font-weight:900;color:var(--ink);font-size:16px;letter-spacing:.04em}
 
 @media(max-width:900px){
  .two,.about .two{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -182,8 +184,8 @@ footer .name{font-weight:900;color:#fff;font-size:16px;letter-spacing:.04em}
  </div>
  <span class="scroll" aria-hidden="true">SCROLL</span>
  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 30 Q75 10 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30" stroke="#3f748a" stroke-width="1.5" fill="none" opacity=".35"/>
-  <path d="M0 44 Q100 26 200 44 T400 44 T600 44 T800 44 T1000 44 T1200 44" stroke="#c8b08a" stroke-width="1.5" fill="none" opacity=".45"/>
+  <path d="M0 30 Q75 10 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30" stroke="#386b80" stroke-width="1.5" fill="none" opacity=".35"/>
+  <path d="M0 44 Q100 26 200 44 T400 44 T600 44 T800 44 T1000 44 T1200 44" stroke="#c8b08a" stroke-width="1.5" fill="none" opacity=".6"/>
  </svg>
 </header>
 
