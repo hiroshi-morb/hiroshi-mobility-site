@@ -1,15 +1,16 @@
 /* 全ページ共通のデザイン。
-   背景色は「ライトベージュ・ライトグレー・アクセント1色」の3色まで。
-   アクセントは青、morbのページ（body.morb）だけ緑。書体は Zen Kaku Gothic New に統一。 */
+   配色は https://hiroshimobility.com/ に合わせ、全ページ同じ。
+   ネイビー＝メニュー・一番上・ページ下部、オフホワイトとベージュ＝本文、青＝最後の案内、白＝カード。
+   ボタンは、濃い背景ではベージュ、明るい背景ではネイビー。書体は Zen Kaku Gothic New に統一。 */
 :root{
-  --beige:#f1ead8; --gray:#eceff0; --accent:#386b80; --btn:var(--accent);
-  --ink:#102a35; --sub:#465d67; --line:#d5d6cd;
+  --navy:#102a35; --blue:#3f748a; --sand:#e8dcc4; --sky:#a9cdd8;
+  --shell:#f7f6f2; --beige:#f0e7d6; --card:#fff;
+  --accent:#34657a; --ink:var(--navy); --sub:#465d67; --line:#d3d8d6;
 }
-body.morb{--accent:#2e6a4f; --btn:#d0623d; --ink:#1b3f38; --sub:#4a5c56}
 
 *{box-sizing:border-box; min-width:0}
 html{scroll-behavior:smooth; scroll-padding-top:84px}
-body{margin:0; background:var(--beige); color:var(--ink); font:400 16px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; overflow-x:clip}
+body{margin:0; background:var(--shell); color:var(--ink); font:400 16px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0; padding:0}
 h1,h2,h3{font-weight:700; line-height:1.45; text-wrap:balance; word-break:auto-phrase}
 h1{font-size:clamp(32px,4.6vw,48px)}
@@ -21,18 +22,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.slider:focus-visible
 .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
 
 /* メニュー */
-.site-head{position:sticky; top:0; z-index:10; background:var(--beige); border-bottom:1px solid var(--line)}
+.site-head{position:sticky; top:0; z-index:10; background:var(--navy); color:#fff; --line:#33505c; border-bottom:1px solid var(--line)}
 .site-head .wrap{display:flex; align-items:center; justify-content:space-between; min-height:64px; gap:20px}
 .logo{font-weight:700; font-size:18px; text-decoration:none; white-space:nowrap}
 .menu{display:flex; gap:22px; font-size:15px}
 .menu a{text-decoration:none; padding:8px 0; border-bottom:2px solid transparent; white-space:nowrap}
-.menu a:hover,.menu a[aria-current]{border-color:var(--accent)}
-.menu-btn{display:none; font:inherit; font-size:15px; font-weight:700; color:inherit; background:none; border:1px solid var(--ink); border-radius:999px; min-height:44px; padding:0 18px}
+.menu a:hover,.menu a[aria-current]{border-color:var(--sand)}
+.menu-btn{display:none; font:inherit; font-size:15px; font-weight:700; color:inherit; background:none; border:1px solid #6d858f; border-radius:999px; min-height:44px; padding:0 18px}
 
 /* セクション */
-section{padding:clamp(56px,8vw,96px) 0; background:var(--beige); --card:var(--gray)}
-section.g{background:var(--gray); --card:var(--beige)}
-section.end{background:var(--accent); color:#fff}
+section{padding:clamp(56px,8vw,96px) 0; background:var(--shell)}
+section.g{background:var(--beige)}
+section.end{background:var(--blue); color:#fff}
+/* 濃い背景の上の文字とボタン */
+section.hero{background:var(--navy); color:#fff; --sub:#cfdbdf}
+.hero a:focus-visible,.end a:focus-visible,.site-head :focus-visible{outline-color:var(--sand)}
 .intro{color:var(--sub); max-width:40em; margin-top:16px}
 .text>p{max-width:40em}
 .text p+p{margin-top:1.2em}
@@ -46,16 +50,15 @@ h2+.grid,h2+.quotes,h2+.steps,h2+.checks,h2+.slider,h2+.faq,.intro+*{margin-top:
 .hero{padding:clamp(32px,5vw,64px) 0}
 .hero .photo{aspect-ratio:1; border-radius:16px; overflow:hidden}
 .hero .photo img{width:100%; height:100%; object-fit:cover}
-.hero .place{color:var(--sub); font-size:15px; margin-top:8px}
+.hero .place{color:var(--sky); font-size:15px; margin-top:8px}
 .hero .big{margin-top:20px}
 .hero .lead{margin-top:16px; color:var(--sub); max-width:32em}
 .hero .brand{font-size:clamp(52px,7.4vw,84px); line-height:1.1}
 
 /* ボタン */
-.btn{display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:8px 32px; border-radius:999px; background:var(--btn); color:#fff; font-size:19px; font-weight:700; line-height:1.4; text-decoration:none; text-align:center; margin-top:28px}
-.btn:hover{filter:brightness(.92)}
-.end .btn{background:#fff; color:var(--accent)}
-.morb .end .btn{background:var(--btn); color:#fff}
+.btn{display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:8px 32px; border-radius:999px; background:var(--navy); color:#fff; font-size:19px; font-weight:700; line-height:1.4; text-decoration:none; text-align:center; margin-top:28px}
+.btn:hover{opacity:.88}
+.hero .btn,.end .btn{background:var(--sand); color:var(--navy)}
 .btn-note{font-size:14px; color:var(--sub); margin-top:12px; line-height:1.7}
 .end .btn-note,.end .intro{color:#fff}
 .link{font-weight:700; text-underline-offset:5px}
@@ -136,7 +139,7 @@ td.p{font-weight:700; font-size:20px}
 .faq p{color:var(--sub); padding:0 0 20px}
 
 /* ページ下部 */
-.site-foot{background:var(--gray); padding:40px 0; font-size:15px}
+.site-foot{background:var(--navy); color:#fff; --sub:#b9c8ce; padding:40px 0; font-size:15px}
 .site-foot .wrap{display:flex; flex-wrap:wrap; gap:16px 40px; justify-content:space-between}
 .site-foot nav{display:flex; flex-wrap:wrap; gap:4px 24px}
 .site-foot nav a{padding:6px 0; text-decoration:none}
