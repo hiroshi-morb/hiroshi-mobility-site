@@ -2,216 +2,128 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>beach collective</title>
-<meta name="claude:search" content="湘南のビーチコミュニティ「beach collective」の説明ページ（初版ドラフト）。コンセプト、Prepare・Play・Recoverの流れ、ビーチでのムーブメントと遊び、活動写真、毎月の開催日程と集合場所、無料の参加方法を紹介する。くすんだブルーの面に白い文字、波紋の輪で活動を並べた図を使ったランディングページ。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>beach collective｜湘南のビーチで遊びながら動くコミュニティ</title>
+<meta name="description" content="Age Together, Play Forever. 毎月第1土曜の朝、湘南のビーチで遊びながら動くコミュニティ beach collective。参加費無料、初めての方も大歓迎です。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: 静かで余白の多い、海辺の朝のトーン。カルーセル投稿と同じ語り口。
-   IDEA: 投稿4枚目の「Beachを中心に広がる波紋」= 活動が輪になって広がる図。
-   PICTURE: 同心円の波紋に活動名を置いたSVG。中心にBeach。
-   COLOUR and TYPE: 投稿の地色 #486282 を主、砂色を補助、白。見出しは明朝、本文はゴシック。
-   LAYOUT: 全幅の青い帯→砂色の帯を交互に。日程は日付を大きく左に吊るしたリスト。 */
-:root{
-/* 背景色のルール: ニュートラル2色（ライトベージュ・ライトグレー）＋アクセント1色（ビーチの青 #486282）。ボタン・飾り・文字の色は対象外 */
- --blue:#486282;--beige:#f2ebdd;--gray:#eceff0;
- --sand:var(--gray);--bg:var(--beige);
- --ink:#1f2733;--sub:#5b6573;--line:#d6d2c8;--acc:#c9792b}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
-.in{max-width:1120px;margin:0 auto}
-h1,h2,h3{font-family:"Noto Serif JP",serif;font-weight:400;line-height:1.3;text-wrap:balance;margin:0}
-h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:24px}
-h3{font-size:21px}
-p{margin:0 0 1em;max-width:38em}
-.draft{background:#fff3c4;color:#4a3b00;font-size:13px;padding:8px max(5vw,16px);text-align:center;line-height:1.6}
-.tbd{display:inline-block;border:1.5px dashed var(--acc);color:var(--acc);border-radius:6px;padding:0 8px;font-size:14px;line-height:1.7;font-weight:500}
-nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:10px max(5vw,16px)}
-nav .logo{font-weight:500;letter-spacing:-.02em;font-size:20px;margin-right:auto;text-decoration:none}
-nav a:not(.logo){font-size:14px;text-decoration:none;opacity:.88;padding:8px 0}
-nav a:hover{opacity:1;text-decoration:underline}
-.hero{background:var(--beige);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.25}
-.hero .lead{font-family:"Noto Serif JP",serif;font-size:17px;line-height:2;opacity:.95;margin-top:24px}
-.hero .en{font-size:15px;opacity:.75;margin-top:8px;letter-spacing:.01em}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;margin-top:12px}
-.btn.solid{background:var(--blue);color:#fff}
-.btn.o{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
-.cta .btn{background:#fff;color:var(--blue)}
-.cta .btn.o{background:transparent;color:#fff;border-color:#fff8}
-.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.fig{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:0 auto}
-.fig svg{width:100%;height:100%;display:block}
-.ring{fill:none;stroke:var(--blue);stroke-opacity:.3}
-@media (prefers-reduced-motion:no-preference){.ring{animation:pulse 6s ease-in-out infinite}.ring:nth-child(2n){animation-delay:-3s}
-@keyframes pulse{50%{stroke-opacity:.12}}}
-.sand{background:var(--sand)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
-.quote{font-family:"Noto Serif JP",serif;font-size:clamp(22px,2.6vw,28px);line-height:1.7;color:var(--blue)}
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
-.step{border-top:2px solid var(--blue);padding-top:16px}
-.step .k{font-family:"Noto Serif JP",serif;font-size:28px;color:var(--blue)}
-.step .j{font-size:14px;color:var(--sub);margin-bottom:8px}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
-.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
-@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
-.tags li{border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:14px}
-.sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.sched li{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
-.sched .d{font-family:"Noto Serif JP",serif;font-size:clamp(24px,3vw,32px);white-space:nowrap;color:var(--blue)}
-.sched .d small{font-size:15px;margin-left:4px}
-.sched .p{font-weight:500}
-.sched .n{font-size:13px;color:var(--sub)}
-.facts{display:grid;grid-template-columns:8em minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
-.facts dt,.facts dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
-.facts dt{font-weight:500;color:var(--sub);font-size:15px}
-/* 隣り合うセクションは背景色を分ける（ベージュ⇔ライトグレーを交互、最後の案内はアクセントの青） */
-#concept{background:var(--gray)}
-#flow{background:var(--beige)}
-#schedule{background:var(--gray)}
-#join{background:var(--beige)}
-.cta{background:var(--blue);color:#fff;text-align:center}
-.cta p{margin-inline:auto}
-footer{background:var(--gray);color:var(--sub);font-size:13px;padding:24px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}
- .sched li{grid-template-columns:minmax(0,1fr);gap:2px}.facts{grid-template-columns:minmax(0,1fr)}.facts dt{border:0;padding-bottom:0}}
-.sitebar{background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;padding:8px max(5vw,16px);font-size:13px}
-.sitebar .h{font-weight:700;margin-right:auto;text-decoration:none}
-.sitebar span{display:flex;flex-wrap:wrap;gap:0 16px}
-.sitebar span a{text-decoration:none;color:var(--sub);padding:4px 0}
-.sitebar span a[aria-current]{color:var(--ink);font-weight:700}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="sitebar" aria-label="サイト内"><a class="h" href="../index.html">Hiroshi Mobility</a><span><a href="../index.html">ホーム</a><a href="../morb.html">morb</a><a href="../personal-training.html">パーソナルトレーニング</a><a href="index.html" aria-current="page">ビーチコレクティブ</a></span></div>
 
-<nav aria-label="ページ内">
- <a class="logo" href="#top">beach collective.</a>
- <a href="#concept">コンセプト</a>
- <a href="#flow">やること</a>
- <a href="#schedule">開催日程</a>
- <a href="#join">参加方法</a>
-</nav>
-
-<header class="band hero" id="top">
- <div>
-  <h1>一緒に<br>100歳まで<br>遊び続ける仲間を</h1>
-  <p class="lead">心と身体を解放する場所。<br>日本の従来の海のイメージを覆し、オルタナティブで洗練された「ウェルネスフィールド」をビーチに創ります。この全く新しいビーチコミュニティを共に創り上げる、仲間を募集しています。</p>
-  <p class="en">beach is our wellness play field</p>
-  <a class="btn" href="#schedule">次回の開催を見る</a>
-  <a class="btn o" href="https://www.instagram.com/beach.collective.japan/" target="_blank" rel="noopener">Instagram</a>
- </div>
- <div class="fig" role="img" aria-label="Beachを中心に、モビリティ、ピラティス、アニマルフロー、ムーブメント、タオルドッジボール、フリスビーなどが波紋のように広がる図">
-  <svg id="ripple" viewBox="0 0 560 560" aria-hidden="true"></svg>
- </div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Hiroshi Mobility</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">メニュー</button>
+    <nav class="menu" id="menu" aria-label="サイト内">
+      <a href="../index.html">ホーム</a>
+      <a href="../morb.html">morb</a>
+      <a href="../personal-training.html">パーソナルトレーニング</a>
+      <a href="../beach-collective/index.html" aria-current="page">ビーチコレクティブ</a>
+      <a href="../contact.html">お問い合わせ</a>
+    </nav>
+  </div>
 </header>
 
-<section class="band" id="concept">
- <div class="in two">
-  <div>
-   <h2>エクササイズではなく、<br>遊びながら動く</h2>
-   <p>beach collective は、湘南のビーチで一緒に遊びながら動ける仲間をつくるコミュニティです。</p>
-   <p>運動を「エクササイズ」としてこなすのではなく、遊び心をもって身体を動かす。そうすることで、100歳になっても動ける身体と、100歳になっても一緒に遊べる仲間をつくることを目指しています。</p>
-   <p>ビーチでは、モビリティ運動、ピラティス、アニマルフローなどのムーブメントを行います。初めての方にも身体の動かし方を解説しながら進めるので、運動経験がなくても大歓迎です。</p>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Age Together,<br>Play Forever.</h1>
+      <p class="big">一緒に歳を重ねて、<br>ずっと遊び続ける仲間を。</p>
+      <p class="lead">beach collective は、湘南のビーチで遊びながら動くコミュニティです。月に一度、朝の海に集まります。</p>
+      <a class="btn" href="https://forms.gle/Bhk26xNSKtZhkQmw7" target="_blank" rel="noopener">次回に参加する（無料）</a>
+      <p class="btn-note next-date">次回 1月9日（土）9:00・江ノ島（腰越海岸）</p>
+    </div>
+    <div class="photo"><img src="img/play-jump.jpg" width="825" height="1100" alt="竹の棒を持って笑顔で跳ぶ参加者" style="object-position:50% 12%"></div>
   </div>
-  <div>
-   <p class="quote">beach is space for everyone<br><span style="font-size:.75em">ビーチを空間として捉え、ウェルネスの拠点に。</span></p>
-   <p class="quote" style="margin-top:32px">私たちが目指す「最高の大人」像。<br>年齢を言い訳にしない生き方。</p>
-  </div>
- </div>
 </section>
 
-<section class="band" id="flow">
- <div class="in">
-  <h2>目的はワークアウトじゃない、その先の遊び</h2>
-  <div class="flow">
-   <div class="step"><div class="k">Prepare</div><div class="j">整える</div>
-    <p>単に筋肉を追い込むのではなく、関節の可動域（モビリティ）を高め、しなやかで動ける身体の基盤を整えます。モビリティ運動、ピラティス、アニマルフロー、ムーブメントトレーニングを行います。</p></div>
-   <div class="step"><div class="k">Play</div><div class="j">遊ぶ</div>
-    <p>整った身体で、ビーチで思いきり遊びます。タオルを使ったドッジボールや、フリスビーを使ったチーム対抗戦など、みんなで身体を動かします。</p></div>
-   <div class="step"><div class="k">Friends</div><div class="j">仲間になる</div>
-    <p>一緒に動いて、一緒に笑う。100歳になっても遊べる仲間が、ここから生まれます。</p></div>
+<section class="g">
+  <div class="wrap text">
+    <h2>エクササイズではなく、遊びながら動く</h2>
+    <p class="intro">運動を「エクササイズ」としてこなすのではなく、遊び心をもって身体を動かします。砂の上で伸びて、跳んで、笑う。そんな朝です。</p>
+    <p style="margin-top:1.2em;color:var(--sub)">初めての方にも動かし方を解説しながら進めるので、運動経験がなくても大歓迎です。</p>
   </div>
-  <div class="gal">
-   <img src="img/stretch.jpg" alt="砂浜でタオルの上に手をつき、片腕を空へ伸ばす参加者たち" loading="lazy">
-   <img src="img/play-jump.jpg" alt="竹の棒を持って笑顔で跳ぶ参加者" loading="lazy">
-   <img src="img/play-stick.jpg" alt="竹の棒を使った遊びで足を上げる参加者たち" loading="lazy">
-   <img src="img/move.jpg" alt="砂浜でムーブメントを行う参加者" loading="lazy">
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>当日の過ごし方</h2>
+    <p class="intro">9:00から10:30ごろまで。</p>
+    <ol class="steps">
+      <li><h3>整える</h3><p>モビリティ、ピラティス、アニマルフローなどで、気持ちよく動ける身体の準備をします。</p></li>
+      <li><h3>遊ぶ</h3><p>タオルを使ったドッジボールや、フリスビーのチーム対抗戦など。みんなで思いきり遊びます。</p></li>
+      <li><h3>仲間になる</h3><p>一緒に動いて、一緒に笑う。ずっと遊べる仲間が、ここから生まれます。</p></li>
+    </ol>
   </div>
- </div>
 </section>
 
-<section class="band" id="schedule">
- <div class="in">
-  <h2>開催日程</h2>
-  <p>毎月第1土曜日の朝9時から。奇数月は江ノ島、偶数月は逗子海岸で開催しています。</p>
-  <ul class="sched" id="sched"></ul>
-  <p style="margin-top:16px;font-size:14px;color:var(--sub)">2月・3月は上記ルールに沿った予定です。雨天時の開催可否は、当日 Instagram のストーリーズでお知らせします。</p>
- </div>
-</section>
-
-<section class="band" id="join">
- <div class="in two">
-  <div>
-   <h2>参加方法</h2>
-   <p>初めての方も大歓迎です。参加は Google フォームからお申し込みください。</p>
-   <a class="btn solid" href="https://forms.gle/Bhk26xNSKtZhkQmw7" target="_blank" rel="noopener">参加を申し込む</a>
-   <p style="margin-top:16px">雨の日の開催可否は <a href="https://www.instagram.com/beach.collective.japan/" target="_blank" rel="noopener">@beach.collective.japan</a> のストーリーズをチェックしてください。</p>
+<section class="g">
+  <div class="wrap">
+    <h2>ある日のビーチ</h2>
+    <div class="photos" style="margin-top:32px">
+      <img src="img/stretch.jpg" width="825" height="1100" loading="lazy" alt="砂浜でタオルの上に手をつき、片腕を空へ伸ばす参加者たち">
+      <img src="img/play-stick.jpg" width="825" height="1100" loading="lazy" alt="竹の棒を使った遊びで足を上げる参加者たち">
+      <img src="img/move.jpg" width="825" height="1100" loading="lazy" alt="砂浜でムーブメントを行う参加者">
+      <img src="img/play-jump.jpg" width="825" height="1100" loading="lazy" alt="竹の棒を持って笑顔で跳ぶ参加者">
+    </div>
   </div>
-  <dl class="facts">
-   <dt>時間</dt><dd>9:00〜10:30ごろ</dd>
-   <dt>場所</dt><dd><b>奇数月：江ノ島</b><br>腰越海岸（江ノ島の鎌倉寄りのビーチ／江ノ電 腰越駅の近く）<br><b style="display:inline-block;margin-top:8px">偶数月：逗子海岸</b><br>海岸のいちばん葉山寄りにある「太陽の季節碑」の前</dd>
-   <dt>参加費</dt><dd>無料</dd>
-   <dt>申込み</dt><dd>Google フォーム</dd>
-   <dt>持ち物</dt><dd>飲み物、砂がついても大丈夫な服装</dd>
-   <dt>雨天時</dt><dd>Instagram のストーリーズでお知らせ</dd>
-  </dl>
- </div>
 </section>
 
-<section class="band cta">
- <h2>一緒にビーチで遊びませんか</h2>
- <p>参加費は無料。次回の様子や最新情報は Instagram で発信しています。</p>
- <a class="btn" href="https://forms.gle/Bhk26xNSKtZhkQmw7" target="_blank" rel="noopener">参加を申し込む</a>
- <a class="btn o" href="https://www.instagram.com/beach.collective.japan/" target="_blank" rel="noopener">@beach.collective.japan</a>
+<section>
+  <div class="wrap text">
+    <h2>ビーチから、日本のBlue Zoneを広げる。</h2>
+    <p class="intro">Blue Zoneは、元気に長生きする人が多いといわれる地域のこと。僕たちは、そんな場所を湘南のビーチから広げていきたいと考えています。</p>
+    <p class="big">100歳になっても、「次はいつ海に行く？」と誘い合える仲間がいる。そんな未来を、一緒につくりませんか。</p>
+  </div>
 </section>
 
-<footer>
- <span>beach collective. 湘南</span>
- <span>ほかのサービス：<a href="../morb.html">morb</a>／<a href="../personal-training.html">パーソナルトレーニング</a>／<a href="../index.html">Hiroshi Mobility トップ</a></span>
+<section class="g" id="schedule">
+  <div class="wrap">
+    <h2>日程と場所</h2>
+    <p class="intro">毎月第1土曜日の朝9時から。奇数月は江ノ島、偶数月は逗子海岸です。</p>
+    <!-- 日程を足すときは li を1行コピーし、data-end（終了日時）・data-label・表示の3か所を直す -->
+    <ul class="dates">
+      <li data-end="2027-01-09T10:30:00+09:00" data-label="1月9日（土）9:00・江ノ島（腰越海岸）"><b>1月9日（土）</b><span>江ノ島（腰越海岸）<small>第1土曜が三が日のため、翌週に開催</small></span></li>
+      <li data-end="2027-02-06T10:30:00+09:00" data-label="2月6日（土）9:00・逗子海岸"><b>2月6日（土）</b><span>逗子海岸<small>予定</small></span></li>
+      <li data-end="2027-03-06T10:30:00+09:00" data-label="3月6日（土）9:00・江ノ島（腰越海岸）"><b>3月6日（土）</b><span>江ノ島（腰越海岸）<small>予定</small></span></li>
+    </ul>
+    <dl class="info" style="margin-top:32px">
+      <dt>集合場所</dt><dd>江ノ島：腰越海岸（江ノ島の鎌倉寄りのビーチ。江ノ電 腰越駅の近く）<br>逗子：逗子海岸のいちばん葉山寄りにある「太陽の季節碑」の前</dd>
+      <dt>参加費</dt><dd>無料</dd>
+      <dt>持ち物</dt><dd>飲み物、砂がついても大丈夫な服装</dd>
+      <dt>雨の日</dt><dd>開催するかどうかは、当日 <a href="https://www.instagram.com/beach.collective.japan/" target="_blank" rel="noopener">Instagram</a> のストーリーズでお知らせします</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>次は、朝の海で会いましょう。</h2>
+    <a class="btn" href="https://forms.gle/Bhk26xNSKtZhkQmw7" target="_blank" rel="noopener">次回に参加する（無料）</a>
+    <p class="btn-note next-date">次回 1月9日（土）9:00・江ノ島（腰越海岸）</p>
+    <p class="more"><a class="link" href="https://www.instagram.com/beach.collective.japan/" target="_blank" rel="noopener">Instagramで様子を見る</a><a class="link" href="../morb.html">毎朝続けるなら morb</a><a class="link" href="../personal-training.html">1対1で深めるならパーソナル</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <nav aria-label="ページ下部">
+      <a href="../index.html">ホーム</a>
+      <a href="../morb.html">morb</a>
+      <a href="../personal-training.html">パーソナルトレーニング</a>
+      <a href="../beach-collective/index.html">ビーチコレクティブ</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="https://www.instagram.com/hiroshi.mobility" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <small>© Hiroshi Mobility　based in Zushi, Shonan</small>
+  </div>
 </footer>
 
-<script>
-{
- const R=[
-  {r:70,w:["mobility","pilates","animal flow"]},
-  {r:150,w:["movement","play","friends"]},
-  {r:232,w:["towel dodgeball","frisbee","team games"]}
- ];
- const s=document.getElementById('ripple');
- let g='';
- for(let i=1;i<=9;i++)g+=`<circle class="ring" cx="280" cy="280" r="${i*30}" stroke-width="${i%3?1:1.6}"/>`;
- g+='<text x="280" y="290" text-anchor="middle" fill="#486282" font-size="30" font-family="Noto Serif JP,serif">Beach</text>';
- R.forEach((ring,k)=>ring.w.forEach((t,j)=>{
-  const a=(j/ring.w.length)*Math.PI*2-Math.PI/2+k*0.5;
-  const x=280+Math.cos(a)*ring.r, y=280+Math.sin(a)*ring.r;
-  g+=`<text x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" text-anchor="middle" fill="#1f2733" font-size="${k?18:19}" opacity="${1-k*.12}" font-family="Noto Sans JP,sans-serif">${t}</text>`;
- }));
- s.innerHTML=g;
-
- const ev=[
-  {d:"1/9",w:"土",p:"江ノ島",n:"第1土曜が1/2（三が日）のため、翌週に変更"},
-  {d:"2/6",w:"土",p:"逗子海岸",n:"予定"},
-  {d:"3/6",w:"土",p:"江ノ島",n:"予定"}
- ];
- document.getElementById('sched').innerHTML=ev.map(e=>
-  `<li><span class="d">${e.d}<small>（${e.w}）9:00</small></span><span class="p">${e.p}</span><span class="n">${e.n}</span></li>`).join('');
-}
-</script>
+<script src="../assets/site.js"></script>
 </body>
 </html>
