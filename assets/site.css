@@ -148,7 +148,7 @@ td.p{font-weight:700; font-size:20px}
 
 @media(max-width:860px){
   .js .menu-btn{display:block}
-  .site-head .wrap{flex-wrap:wrap}
+  .site-head .wrap{flex-wrap:wrap; padding-block:10px}
   .menu{width:100%; flex-direction:column; gap:0; padding-bottom:12px}
   .js .menu:not(.open){display:none}
   .menu a{padding:12px 0; border-bottom:1px solid var(--line)}
