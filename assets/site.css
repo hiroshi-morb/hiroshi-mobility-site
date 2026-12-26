@@ -14,6 +14,7 @@ body{margin:0; background:var(--shell); color:var(--ink); font:400 16px/1.9 "Zen
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0; padding:0}
 h1,h2,h3{font-weight:700; line-height:1.45; text-wrap:balance; word-break:auto-phrase}
 h1{font-size:clamp(32px,4.6vw,48px)}
+h1.plain{font-size:clamp(26px,3.4vw,36px)}
 h2{font-size:clamp(26px,3vw,32px)}
 h3{font-size:20px}
 img{display:block; max-width:100%; height:auto}
