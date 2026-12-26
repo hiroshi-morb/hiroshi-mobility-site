@@ -122,6 +122,8 @@ h3.sub{margin-top:64px; font-size:clamp(20px,2.4vw,24px)}
 .offer dt{font-size:14px; color:var(--sub)}
 .offer dd{font-size:24px; font-weight:700; line-height:1.4}
 .offer p:not(.big){font-size:14px; color:var(--sub); margin-top:10px}
+.offer .hl:not(.big){font-size:15px; font-weight:700; line-height:2.1; word-break:auto-phrase}
+.hl span{background:var(--accent); color:#fff; padding:5px 8px; -webkit-box-decoration-break:clone; box-decoration-break:clone}
 .mid{margin-top:24px; padding:24px 28px; max-width:760px}
 .mid h3{font-size:17px}
 .mid p{font-size:15px}
