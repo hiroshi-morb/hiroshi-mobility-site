@@ -129,6 +129,30 @@ h3.sub{margin-top:64px; font-size:clamp(20px,2.4vw,24px)}
 .mid p{font-size:15px}
 .place .card{padding:40px 32px}
 
+/* メソッド：膝のチェック、比較、4つのステップ、得られる変化 */
+.steps.one{grid-template-columns:minmax(0,1fr)}
+.steps.one li{display:flex; gap:16px; align-items:baseline}
+.steps.one p{color:inherit; margin:0}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.demo{background:var(--card); border-radius:16px; padding:20px}
+.demo svg{display:block; width:100%; height:auto; fill:none; stroke-linecap:round; stroke-linejoin:round}
+.demo .wall{stroke:var(--line); stroke-width:4}
+.demo .body{stroke:var(--navy); stroke-width:13}
+.demo .head{fill:var(--navy)}
+.demo .ghost{stroke:var(--sky); stroke-width:6; stroke-dasharray:2 12}
+.demo .gap{stroke:var(--accent); stroke-width:3}
+.demo text{fill:var(--ink); font-size:23px; font-weight:700}
+.shift span{display:block; font-size:15px; font-weight:400; line-height:1.8; margin-top:8px}
+.result .card{padding:0 0 28px; overflow:hidden}
+.result .card>:not(img){margin-inline:28px}
+.result img{width:100%; aspect-ratio:4/3; object-fit:cover; margin-bottom:24px}
+.try p,.try~.note,.four p,.result p,.shift span{word-break:auto-phrase; text-wrap:pretty}
+.src{display:block; font-size:14px; font-weight:400; color:var(--accent); margin-top:6px}
+.js .rise:not(.in) div{opacity:0; transform:translateY(16px)}
+.rise div{transition:opacity .5s, transform .5s}
+.rise div:nth-child(2){transition-delay:.35s}
+.rise div:nth-child(1){transition-delay:.7s}
+
 /* 料金・情報 */
 .price{background:var(--card); border-radius:16px; padding:32px; max-width:560px}
 .price .yen{font-size:40px; font-weight:700; line-height:1.4}
@@ -187,7 +211,7 @@ td.p{font-weight:700; font-size:20px}
   .hero .wrap,.split{grid-template-columns:minmax(0,1fr)}
   .hero .photo{order:-1; aspect-ratio:4/3}
   .hero .photo.whole{aspect-ratio:1}
-  .grid,.grid.two,.quotes,.steps{grid-template-columns:minmax(0,1fr)}
+  .grid,.grid.two,.quotes,.steps,.steps.four{grid-template-columns:minmax(0,1fr)}
   .quotes.five{grid-template-columns:minmax(0,1fr)}
   .quotes.five figure:nth-child(n){grid-column:auto}
   .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -206,4 +230,4 @@ td.p{font-weight:700; font-size:20px}
   .tag{margin-left:4px; padding-inline:8px}
   .info{grid-template-columns:5.5em minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} .rise div{transition:none}}
