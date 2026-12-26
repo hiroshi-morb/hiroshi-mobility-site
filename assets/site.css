@@ -121,7 +121,10 @@ h3.sub{margin-top:64px; font-size:clamp(20px,2.4vw,24px)}
 .offer dl{display:flex; flex-wrap:wrap; gap:8px 40px; margin:20px 0 12px}
 .offer dt{font-size:14px; color:var(--sub)}
 .offer dd{font-size:24px; font-weight:700; line-height:1.4}
-.offer dl+p{font-size:14px; color:var(--sub)}
+.offer p:not(.big){font-size:14px; color:var(--sub); margin-top:10px}
+.mid{margin-top:24px; padding:24px 28px; max-width:760px}
+.mid h3{font-size:17px}
+.mid p{font-size:15px}
 .place .card{padding:40px 32px}
 
 /* 料金・情報 */
