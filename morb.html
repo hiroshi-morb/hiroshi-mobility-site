@@ -1,288 +1,179 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>morb（モーブ）｜毎朝のモビリティで、身体をチューニングするオンラインコミュニティ</title>
-<meta name="description" content="モビリティコーチ・ヒロシが主宰するオンラインコミュニティmorb。毎朝5:30のモビリティライブ配信とアーカイブで、自分の身体を知り、自分で整える習慣をつくります。">
-<style>
-  :root{
-    /* morbのブランドカラー（Notion「ブランディング」）: オレンジ #d0623d・緑 #2e6a4f・ベージュ #f1ead8・深緑 #1b3f38
-       背景色のルール: ニュートラル2色（ライトベージュ・ライトグレー）＋アクセント1色（緑）。ボタン・飾りの色は対象外 */
-    --beige:#f1ead8; --gray:#eceeea; --accent:#2e6a4f; --orange:#d0623d;
-    --ink:#1b3f38; --sub:#4f5f5a; --bg:var(--beige); --card:var(--gray); --line:#d8d6cc;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
-  a{color:var(--accent)}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-  header.site{border-bottom:1px solid var(--line);background:var(--beige)}
-  header.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;min-height:60px;gap:4px 0}
-  header.site .logo{font-weight:700;letter-spacing:.08em}
-  header.site nav a{margin-left:18px;font-size:14px;text-decoration:none;color:var(--sub)}
-  header.site nav a.cur{color:var(--ink);font-weight:700}
-
-  .hero{padding:88px 0 72px;text-align:center}
-  .hero .eyebrow{font-size:13px;letter-spacing:.2em;color:var(--accent);font-weight:700}
-  .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.4;margin:16px 0 20px}
-  .hero p.lead{color:var(--sub);max-width:620px;margin:0 auto 32px}
-  .btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:15px 36px;border-radius:999px;font-size:19px}
-  .btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-  .btn:hover{opacity:.9}
-  .btn-note{display:block;font-size:12px;color:var(--sub);margin-top:10px}
-
-  section{padding:64px 0}
-  /* 隣り合うセクションは背景色を分ける（ベージュ⇔ライトグレーを交互、最後はアクセントの緑）。カードは背景と逆の色 */
-  .hero{background:var(--beige)}
-  main>section:nth-of-type(odd){background:var(--gray);--card:var(--beige)}
-  main>section:nth-of-type(even){background:var(--beige);--card:var(--gray)}
-  section h2{font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;line-height:1.5}
-  section .kicker{font-size:12px;letter-spacing:.2em;color:var(--accent);font-weight:700}
-  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:28px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
-  .card h3{margin:0 0 8px;font-size:18px}
-  .card p{margin:0;color:var(--sub);font-size:15px}
-  .num{display:inline-block;width:30px;height:30px;line-height:28px;text-align:center;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-weight:700;margin-bottom:10px}
-
-  ul.check{list-style:none;padding:0;margin:24px 0 0}
-  ul.check li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line)}
-  ul.check li::before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
-
-  .price{background:var(--card);border:2px solid var(--orange);border-radius:18px;padding:32px;max-width:520px;margin:28px auto 0;text-align:center}
-  .price .plan{font-weight:700;color:var(--accent)}
-  .price .yen{font-size:44px;font-weight:700;margin:6px 0}
-  .price .yen small{font-size:16px;font-weight:400;color:var(--sub)}
-  .price ul{text-align:left;margin:20px 0 24px;padding-left:20px;color:var(--sub);font-size:15px}
-
-  .profile{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:24px}
-  .profile .ph{width:140px;height:140px;border-radius:50%;background:var(--gray);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:13px;flex-shrink:0}
-  .profile .tx{flex:1;min-width:260px}
-
-  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:12px}
-  details summary{cursor:pointer;font-weight:700}
-  details p{margin:10px 0 0;color:var(--sub);font-size:15px}
-
-  main>section.final{text-align:center;background:var(--accent);color:#fff}
-  .final h2{color:#fff}
-  .final p{opacity:.9}
-  .final .btn{background:var(--orange);color:#fff}
-  .final a:focus-visible{outline-color:#fff}
-  .final .btn-note{color:#e3ece7}
-
-  footer{padding:32px 0;font-size:13px;color:var(--sub);text-align:center;background:var(--gray)}
-
-
-  /* 画像（入会ページと同じ紹介画像 morb1〜7） */
-  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;text-align:left}
-  .hero-grid .lead{margin:0 0 32px}
-  .hero-grid h1{font-size:clamp(26px,3.4vw,36px)}
-  .hero-grid img{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-  @media(max-width:760px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero-grid .lead{margin:0 auto 32px}}
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
-  @media(max-width:760px){.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px}
-    .gallery figure{flex:0 0 82%;scroll-snap-align:center}}
-  .gallery figure{margin:0;position:relative}
-  .gallery img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block;background:#fff}
-  .gallery .no{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
-  .gallery-hint{font-size:12px;color:var(--sub);margin-top:8px}
-  .profile img.face{width:140px;height:140px;border-radius:50%;object-fit:cover;flex-shrink:0}
-
-</style>
+<meta name="description" content="動きを学ぶ、動きが分かる、動きを選べる。モビリティコーチ・ヒロシが主宰するオンラインコミュニティmorb。毎朝5:30のライブ配信とアーカイブで、朝10分から始められます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-
-<header class="site">
+<header class="site-head">
   <div class="wrap">
-    <a class="logo" href="index.html" style="text-decoration:none;color:inherit">HIROSHI MOBILITY</a>
-    <nav>
+    <a class="logo" href="index.html">Hiroshi Mobility</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">メニュー</button>
+    <nav class="menu" id="menu" aria-label="サイト内">
       <a href="index.html">ホーム</a>
-      <a href="morb.html" class="cur">morb</a>
+      <a href="morb.html" aria-current="page">morb</a>
       <a href="personal-training.html">パーソナルトレーニング</a>
       <a href="beach-collective/index.html">ビーチコレクティブ</a>
+      <a href="contact.html">お問い合わせ</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- HERO -->
-  <div class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">ONLINE MOBILITY COMMUNITY</div>
-          <h1>動きを学ぶ、<br>動きが分かる、<br>動きを選べる。</h1>
-          <p class="lead">morb（モーブ）は、モビリティコーチ・ヒロシが主宰するオンラインコミュニティです。毎朝のモビリティを通して、自分の身体を知り、自分で整えられる習慣をつくります。</p>
-          <a class="btn" href="https://mosh.jp/services/323421?openExternalBrowser=1" target="_blank" rel="noopener">morbに入会する</a>
-          <span class="btn-note">ライトプラン 月額2,000円（税込）・いつでも解約できます<span class="coupon" data-until="2027-01-01T00:00:00+09:00"><br>初月無料クーポン実施中：入会時にコード「<strong>nenmatu</strong>」を入力（2026年12月31日 23:59まで）</span></span>
-        </div>
-        <img src="images/morb/morb1.jpg" width="1200" height="1200" alt="morb 毎朝のモビリティで体内時計と動きを整える動画配信サービス。解剖学に基づいた内容をわかりやすく解説。だから、「出来てるか不安…」にならない。“動き方がわかる”だから変われる。">
-      </div>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>動きを学ぶ、<br>動きが分かる、<br>動きを選べる。</h1>
+      <p class="big">朝10分から。自分の身体を、自分で整えられる人へ。</p>
+      <p class="lead">morb（モーブ）は、毎朝のモビリティで身体をチューニングするオンラインコミュニティです。</p>
+      <a class="btn" href="https://mosh.jp/services/323421?openExternalBrowser=1" target="_blank" rel="noopener">morbをはじめる</a>
+      <p class="btn-note">月額2,000円（税込）・いつでも解約できます</p>
+      <p class="btn-note" data-until="2027-01-01T00:00:00+09:00">初月無料クーポン実施中：入会時にコード「<strong>nenmatu</strong>」を入力（2026年12月31日 23:59まで）</p>
+    </div>
+    <div class="photo whole"><img src="images/morb/morb1.jpg" width="1200" height="1200" alt="morb 毎朝のモビリティで体内時計と動きを整える動画配信サービス。解剖学に基づいた内容をわかりやすく解説。"></div>
+  </div>
+</section>
+
+<section class="g">
+  <div class="wrap">
+    <h2>こんな毎日を迎えたい方へ</h2>
+    <ul class="checks">
+      <li>激しい運動より、一生使える動きやすさを身につけたい</li>
+      <li>誰かに整えてもらうだけでなく、自分の身体を自分で理解したい</li>
+      <li>運動が苦手でも、新しい動きや遊びを楽しめるようになりたい</li>
+      <li>デスクワークの毎日に、身体を動かす習慣をつくりたい</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>「追い込む」のではなく、「整える」場所</h2>
+    <p class="intro">とにかくたくさん動くのではなく、ひとつの関節の動きにじっくり向き合い、動きの質を取り戻していきます。</p>
+    <ol class="steps">
+      <li><h3>気づく</h3><p>「今日はどこが固まっているか」を、毎朝同じルーティンの中で探ります。</p></li>
+      <li><h3>整える</h3><p>解剖学にもとづいて関節を大きく動かし、自分で制御できるようにしていきます。</p></li>
+      <li><h3>続ける</h3><p>意志の力ではなく、毎朝の決まった時間とコミュニティの存在で続けます。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="g">
+  <div class="wrap">
+    <h2>morbでできること</h2>
+    <div class="grid">
+      <div class="card"><h3>毎朝5:30のライブ配信</h3><p>5:30〜6:00の約30分、全身のモビリティを一緒に行います。</p></div>
+      <div class="card"><h3>アーカイブ見放題</h3><p>好きな時間に参加できます。AIの要約とチャプターで、知りたい解説にすぐ届きます。</p></div>
+      <div class="card"><h3>5段階のプログラム</h3><p>簡単なテストで今のレベルが分かり、次にやることが明確になります。順次追加中です。</p></div>
+    </div>
+    <p class="note">ワークショップやイベントに、メンバー限定の割引価格で参加できます。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap text">
+    <h2>早起きできなくても、続けられます。</h2>
+    <p class="stat" style="margin-top:20px">7〜8割</p>
+    <p class="big">のメンバーは、アーカイブで参加しています。</p>
+    <p class="intro">毎日できなくても、週1回からで大丈夫。完璧にこなすことより、やめずに続けることを大切にしています。</p>
+    <a class="btn" href="https://mosh.jp/services/323421?openExternalBrowser=1" target="_blank" rel="noopener">morbをはじめる</a>
+    <p class="btn-note">月額2,000円（税込）・いつでも解約できます</p>
+  </div>
+</section>
+
+<section class="g">
+  <div class="wrap">
+    <h2>画像で見るmorb</h2>
+    <div class="slider" tabindex="0" role="group" aria-label="morbの紹介画像">
+      <img src="images/morb/morb2.jpg" width="1024" height="1024" loading="lazy" alt="morb 入会前→3ヶ月後の変化。入会前：二度寝とスヌーズがやめられない、ベッドから出るのがストレス、起きてスマホを見ながら1時間過ごす。入会3ヶ月後：生活リズムが整って元気が湧く、二度寝しない方がスッキリする、モビリティ配信後にランニングへ。">
+      <img src="images/morb/morb3.jpg" width="1024" height="1024" loading="lazy" alt="「やりたいこと」を全力で楽しむために。毎月のマッサージ代を、自分への投資に変える。朝10分から始めるモビリティ習慣。">
+      <img src="images/morb/morb4.jpg" width="1024" height="1024" loading="lazy" alt="インスタやYouTubeにはないmorbだけの特別な解説。モビリティコーチ・ヒロシの知識と経験を凝縮。">
+      <img src="images/morb/morb5.jpg" width="1024" height="1024" loading="lazy" alt="AIによる要約・チャプター自動生成。忙しい朝でも、気になる部分がすぐ見つかる。">
+      <img src="images/morb/morb6.jpg" width="1024" height="1024" loading="lazy" alt="なぜ「週3回」ではなく「毎朝」配信なのか？ 確実な時間確保、動きのリセット、体内時計のリセット。">
+      <img src="images/morb/morb7.jpg" width="1024" height="1024" loading="lazy" alt="モビリティコーチ ヒロシの実績。某パーソナルジムでのリピート率No.1、オンライン指導でのリピート率85%+、パーソナルの平均顧客継続日数325日。">
+    </div>
+    <div class="slide-btns"><button class="slide-prev" type="button">前へ</button><button class="slide-next" type="button">次へ</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split face">
+    <img src="images/morb/hiroshi-face.jpg" width="400" height="400" alt="モビリティコーチ ヒロシ">
+    <div class="text">
+      <h2>一緒に動くのは、コーチのヒロシ</h2>
+      <p class="intro">僕も昔は「運動神経が悪い」と感じていました。でも本当に足りなかったのは才能ではなく、身体の動かし方を学ぶ機会でした。</p>
+      <p style="color:var(--sub)">運動初心者からアスリートまで数千回のトレーニングを指導し、リピート率は85%以上。Instagramでは6万人以上のフォロワーに、身体の動かし方を発信しています。</p>
     </div>
   </div>
+</section>
 
-  <!-- GALLERY (morb2〜7) -->
-  <section>
-    <div class="wrap">
-      <div class="kicker">MORE ABOUT MORB</div>
-      <h2>画像で見るmorb</h2>
-      <div class="gallery">
-        <figure><span class="no">2</span><a href="images/morb/morb2.jpg" target="_blank"><img src="images/morb/morb2.jpg" loading="lazy" width="1024" height="1024" alt="morb 入会前→3ヶ月後の変化（Before &amp; After）。入会前：二度寝とスヌーズがやめられない、ベッドから出るのがストレス、起きてスマホを見ながら1時間過ごす。入会3ヶ月後：生活リズムが整って元気が湧く、二度寝しない方がスッキリする、モビリティ配信後にランニングへ。"></a></figure>
-        <figure><span class="no">3</span><a href="images/morb/morb3.jpg" target="_blank"><img src="images/morb/morb3.jpg" loading="lazy" width="1024" height="1024" alt="「やりたいこと」を全力で楽しむために。毎月のマッサージ代を、自分への投資に変える。将来の不安・コストを解消／好きなことに没頭できる毎日へ。朝10分から始めるモビリティ習慣。"></a></figure>
-        <figure><span class="no">4</span><a href="images/morb/morb4.jpg" target="_blank"><img src="images/morb/morb4.jpg" loading="lazy" width="1024" height="1024" alt="CONTENT：インスタやYouTubeにはないmorbだけの特別な解説。モビリティコーチ・ヒロシの知識と経験を凝縮。数千時間分の知識と指導経験。"></a></figure>
-        <figure><span class="no">5</span><a href="images/morb/morb5.jpg" target="_blank"><img src="images/morb/morb5.jpg" loading="lazy" width="1024" height="1024" alt="AI ARCHIVE：AIによる要約・チャプター自動生成。忙しい朝でも、気になる部分がすぐ見つかる。1本まるごと見なくても知りたい解説に1タップでアクセス、隙間時間でも効率よく学べる、過去のアーカイブから必要な部位をすぐ復習。"></a></figure>
-        <figure><span class="no">6</span><a href="images/morb/morb6.jpg" target="_blank"><img src="images/morb/morb6.jpg" loading="lazy" width="1024" height="1024" alt="WHY MORNING? なぜ「週3回」ではなく「毎朝」配信なのか？確実な時間確保（朝だけは忙しくても時間を作れる）、動きのリセット（モビリティは頻度と継続が命）、体内時計のリセット（起床時間の固定で毎朝スッキリ）。"></a></figure>
-        <figure><span class="no">7</span><a href="images/morb/morb7.jpg" target="_blank"><img src="images/morb/morb7.jpg" loading="lazy" width="1024" height="1024" alt="COACH PROFILE：モビリティコーチ｜ヒロシの実績。某パーソナルジムでのリピート率No.1、オンライン指導でのリピート率85%+、パーソナルの平均顧客継続日数325日。"></a></figure>
-      </div>
-      <p class="gallery-hint">画像をタップすると大きく表示されます。</p>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section>
-    <div class="wrap">
-      <div class="kicker">ABOUT</div>
-      <h2>「追い込む」のではなく、「整える」場所</h2>
-      <p>ヨガやジムのように「とにかくたくさん動く」のではなく、1つの関節の動きにじっくり向き合い、動きの“質”を取り戻す。morbは、毎朝のモビリティで身体をチューニングするコミュニティです。</p>
-      <p>目指すのは、ただ身体を柔らかくすることではありません。自分の変化に気づき、その日に必要な動きを選び、日々のメンテナンスを自分で続けられる状態です。</p>
-      <div class="grid">
-        <div class="card"><h3>気づく。</h3><p>「今日はどこが固まっているか」を、毎朝同じルーティンの中で探ります。</p></div>
-        <div class="card"><h3>整える。</h3><p>解剖学にもとづいた「自分自身の動かし方説明書」として、関節を大きく動かし、制御し直します。</p></div>
-        <div class="card"><h3>続ける。</h3><p>意志力ではなく、毎朝の決まった時間とコミュニティの存在で、続く仕組みをつくります。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHAT YOU GET -->
-  <section>
-    <div class="wrap">
-      <div class="kicker">CONTENTS</div>
-      <h2>morbでできること</h2>
-      <div class="grid">
-        <div class="card">
-          <div class="num">1</div>
-          <h3>毎朝5:30のモビリティライブ配信</h3>
-          <p>毎朝5:30〜6:00、全身のモビリティをライブで一緒に行います。起き抜けの30分を、身体のチューニング時間に。</p>
-        </div>
-        <div class="card">
-          <div class="num">2</div>
-          <h3>アーカイブ見放題</h3>
-          <p>ライブに参加できなくても大丈夫。メンバーの7〜8割はアーカイブで、自分の生活に合わせて参加しています。</p>
-        </div>
-        <div class="card">
-          <div class="num">3</div>
-          <h3>段階的なモビリティ改善プログラム</h3>
-          <p>簡単なテストで今の自分に合ったレベルが分かり、「次に何をすればいいか」がいつも明確な5段階のプログラムです。プログラムは順次追加しています。</p>
-        </div>
-        <div class="card">
-          <div class="num">4</div>
-          <h3>メンバー限定割引</h3>
-          <p>ワークショップやイベントなどに、メンバー限定の割引価格で参加できます。</p>
-        </div>
-        <div class="card">
-          <div class="num">5</div>
-          <h3>AIによる要約・チャプター</h3>
-          <p>アーカイブ動画はAIが要約とチャプターを自動で作成。1本まるごと見なくても、知りたい解説にすぐアクセスでき、過去の配信から必要な部位をすぐ復習できます。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOR WHOM -->
-  <section>
-    <div class="wrap">
-      <div class="kicker">FOR YOU</div>
-      <h2>こんな方に向いています</h2>
-      <ul class="check">
-        <li>激しい運動より、一生使える動きやすさを身につけたい</li>
-        <li>身体の硬さや小さな違和感を、年齢のせいにしたくない</li>
-        <li>デスクワークやリモートワークで運動不足を感じている</li>
-        <li>運動が苦手で、自分は運動神経が悪いと思ってきた</li>
-        <li>誰かに整えてもらうだけでなく、自分の身体を自分で理解したい</li>
-        <li>何歳になっても、新しい動きや遊びを楽しみたい</li>
-      </ul>
-      <p style="margin-top:24px">「身体がガチガチで、ついていけるか不安…」という方も安心してください。動きの仕組みを理解していくと、“硬さへの不安” は “変化への楽しみ” に変わっていきます。</p>
-    </div>
-  </section>
-
-  <!-- COACH -->
-  <section>
-    <div class="wrap">
-      <div class="kicker">COACH</div>
-      <h2>主宰：モビリティコーチ ヒロシ</h2>
-      <div class="profile">
-        <img class="face" src="images/morb/hiroshi-face.jpg" width="400" height="400" alt="モビリティコーチ ヒロシ">
-        <div class="tx">
-          <p>運動初心者からアスリートまで、数千回のトレーニング指導を行い、パーソナルジムではリピート率85％以上の実績。Instagramでは6万人以上のフォロワーに向けて、モビリティや身体の動かし方を発信しています。</p>
-          <p>自身もかつて「運動神経が悪い」と感じていました。でも本当に足りなかったのは才能ではなく、身体の動かし方を学ぶ機会だった。その経験が、morbの「身体は学習できる」「動きは後から身につけられる」という考え方の原点です。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICE -->
-  <section>
-    <div class="wrap" style="text-align:center">
-      <div class="kicker">PRICE</div>
-      <h2>料金プラン</h2>
+<section class="g" id="price">
+  <div class="wrap">
+    <h2>料金と始め方</h2>
+    <div class="grid two" style="align-items:center">
       <div class="price">
-        <div class="plan">ライトプラン（月額）</div>
-        <div class="yen">¥2,000<small>／月（税込）</small></div>
-        <ul>
-          <li>毎朝5:30のモビリティライブ配信に参加し放題</li>
-          <li>アーカイブも見放題</li>
-          <li>ワークショップやイベントなど、メンバー限定割引あり</li>
-        </ul>
-        <a class="btn" href="https://mosh.jp/services/323421?openExternalBrowser=1" target="_blank" rel="noopener">入会ページへ進む</a>
-        <span class="btn-note">お申し込み・お支払いは外部サービス「MOSH」で行います</span>
+        <h3>ライトプラン</h3>
+        <p class="yen">2,000円<small>／月（税込）</small></p>
+        <ul><li>毎朝5:30のライブ配信に参加し放題</li><li>アーカイブ見放題</li><li>ワークショップやイベントのメンバー割引</li></ul>
+        <a class="btn" href="https://mosh.jp/services/323421?openExternalBrowser=1" target="_blank" rel="noopener">morbをはじめる</a>
+        <p class="btn-note">お申し込み・お支払いは外部サービス「MOSH」で行います</p>
+        <p class="btn-note" data-until="2027-01-01T00:00:00+09:00">初月無料クーポン：コード「<strong>nenmatu</strong>」（2026年12月31日 23:59まで）</p>
       </div>
-      <p class="coupon" data-until="2027-01-01T00:00:00+09:00" style="font-size:14px;margin-top:16px"><strong>初月無料クーポン実施中</strong>（2026年12月31日 23:59まで）<br>お申し込みの際に、クーポンコード「<strong>nenmatu</strong>」を入力してください。</p>
+      <ol class="steps" style="grid-template-columns:minmax(0,1fr)">
+        <li><h3>入会ページを開く</h3><p>「morbをはじめる」からMOSHのページへ進みます。</p></li>
+        <li><h3>お申し込み・お支払い</h3><p>お申し込み当日に初回の決済が行われます。</p></li>
+        <li><h3>できる時間から動いてみる</h3><p>朝のライブでも、アーカイブを10分だけでも。</p></li>
+      </ol>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- FAQ -->
-  <section>
-    <div class="wrap">
-      <div class="kicker">FAQ</div>
-      <h2>よくある質問</h2>
-      <details>
-        <summary>毎朝5:30に起きられる自信がありません。</summary>
-        <p>ライブ参加は必須ではありません。アーカイブで好きな時間に参加できます。配信は毎朝30分ほどですが、まずは朝10分からでも大丈夫です。毎日できなくても、週1回からで大丈夫です。完璧にこなすことより、やめずに続けることを大切にしています。</p>
-      </details>
-      <details>
-        <summary>身体がとても硬いのですが、ついていけますか？</summary>
-        <p>はい。モビリティは「自分自身の動かし方説明書」のようなもの。今の自分の状態から始められます。</p>
-      </details>
-      <details class="coupon" data-until="2027-01-01T00:00:00+09:00">
-        <summary>初月無料クーポンはどう使いますか？</summary>
-        <p>MOSHの入会ページでお申し込みの際に、クーポンコード「nenmatu」を入力してください（自動では適用されません）。2026年12月31日 23:59まで使えます。</p>
-      </details>
-      <details>
-        <summary>解約はいつでもできますか？</summary>
-        <p>いつでも可能です。長期の縛りや引き止めはありません。解約はMOSHのマイページのサブスク一覧から行えます。なお、返金・日割りによる払い戻しはありません。</p>
-      </details>
-      <details>
-        <summary>支払いのタイミングは？</summary>
-        <p>お申し込み当日に初回の決済が発生し、翌月以降は毎月同じ日に自動で決済されます（例：5月10日に申し込み → 次回は6月10日）。</p>
-      </details>
+<section>
+  <div class="wrap">
+    <h2>よくある質問</h2>
+    <div class="faq">
+      <details><summary>毎朝5:30に起きられる自信がありません。</summary><p>ライブ参加は必須ではありません。アーカイブで好きな時間に参加できます。まずは朝10分から、週1回からでも大丈夫です。</p></details>
+      <details><summary>身体がとても硬いのですが、ついていけますか？</summary><p>はい。モビリティは「自分自身の動かし方説明書」のようなもの。今の自分の状態から始められます。</p></details>
+      <details data-until="2027-01-01T00:00:00+09:00"><summary>初月無料クーポンはどう使いますか？</summary><p>MOSHの入会ページでお申し込みの際に、クーポンコード「nenmatu」を入力してください（自動では適用されません）。2026年12月31日 23:59まで使えます。</p></details>
+      <details><summary>解約はいつでもできますか？</summary><p>いつでも可能です。長期の縛りや引き止めはありません。MOSHのマイページのサブスク一覧から手続きできます。返金・日割りによる払い戻しはありません。</p></details>
+      <details><summary>支払いのタイミングは？</summary><p>お申し込み当日に初回の決済が発生し、翌月以降は毎月同じ日に自動で決済されます（例：5月10日に申し込み、次回は6月10日）。</p></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- FINAL CTA -->
-  <section class="final">
-    <div class="wrap">
-      <h2>起き抜けの30分を、身体のための時間に。</h2>
-      <p>人間の身体は、いつからでもやり直せます。<br>毎朝のモビリティを、morbで一緒に始めてみませんか？</p>
-      <a class="btn" href="https://mosh.jp/services/323421?openExternalBrowser=1" target="_blank" rel="noopener">morbに入会する</a>
-      <span class="btn-note">月額2,000円（税込）・いつでも解約OK</span>
-    </div>
-  </section>
+<section class="end">
+  <div class="wrap">
+    <h2>起き抜けの30分を、<br>身体のための時間に。</h2>
+    <p class="intro">合わなければ、いつでもやめられます。続けるかどうかは、動いてみてから決めてください。</p>
+    <a class="btn" href="https://mosh.jp/services/323421?openExternalBrowser=1" target="_blank" rel="noopener">morbをはじめる</a>
+    <p class="btn-note">月額2,000円（税込）・いつでも解約できます</p>
+  </div>
+</section>
 </main>
 
-<footer>© HIROSHI MOBILITY / morb</footer>
-<script>
-// 期限つきの記載（初月無料クーポンなど）を、data-until の日時（日本時間）を過ぎたら非表示にする
-(function(){var now=Date.now();document.querySelectorAll('[data-until]').forEach(function(el){if(now>=Date.parse(el.getAttribute('data-until')))el.remove();});})();
-</script>
+<footer class="site-foot">
+  <div class="wrap">
+    <nav aria-label="ページ下部">
+      <a href="index.html">ホーム</a>
+      <a href="morb.html">morb</a>
+      <a href="personal-training.html">パーソナルトレーニング</a>
+      <a href="beach-collective/index.html">ビーチコレクティブ</a>
+      <a href="contact.html">お問い合わせ</a>
+      <a href="https://www.instagram.com/hiroshi.mobility" target="_blank" rel="noopener">Instagram</a>
+      <a href="tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+    <small>© Hiroshi Mobility　based in Zushi, Shonan</small>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
 </body>
 </html>

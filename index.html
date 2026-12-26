@@ -4,355 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hiroshi Mobility｜モビリティコーチ ヒロシ（逗子・湘南）</title>
-<meta name="description" content="モビリティコーチ・ヒロシの事業サイト。オンラインコミュニティmorb、湘南とオンラインのパーソナルトレーニング、ビーチコミュニティbeach collectiveをまとめています。">
+<meta name="description" content="もっと自由に動ける自分に、会いに行こう。逗子・湘南のモビリティコーチ ヒロシのサイト。オンラインコミュニティmorb、パーソナルトレーニング、beach collectiveをご案内します。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-/* 方針: MOSHのような余白の多いシンプルな構成 + MOTUS WORKSのような「理念→サービス→代表紹介」の流れ。
-   配色はヒロシさんのブランドカラー（hiroshimobility.com と同じ系統のネイビー・青・ベージュ）。パーソナルトレーニングページと共通。 */
-:root{
- /* 背景色のルール: ニュートラル2色（ライトベージュ・ライトグレー）＋アクセント1色（青）。ボタン・飾り・文字の色は対象外。
-    ブランドカラーは hiroshimobility.com と同じ系統（青 #3f748a を文字でも読みやすいよう少し濃くした #386b80） */
- --beige:#f2ebdd;--gray:#eceff0;--accent:#386b80;
- --bg:var(--beige);--ink:#102a35;--sub:#4d6570;--sea:var(--accent);--sea2:var(--gray);--sun:#c8b08a;--line:#d9dcd8;--card:var(--gray);
- --sec-white:var(--beige);--sec-gray:var(--gray);--sec-beige:var(--beige);--sky:#a9cdd8;--sand:#e8dcc4;
- --warn:#fff3c4;--warn-ink:#6b5000}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
-a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
-
-/* 下書き用（公開前に削除） */
-.draftbar{background:var(--warn);color:var(--warn-ink);font-size:13px;text-align:center;padding:8px 16px;line-height:1.6}
-.tbc{display:inline-block;background:var(--warn);color:var(--warn-ink);font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:middle;line-height:1.7;white-space:nowrap}
-.note{background:var(--warn);color:var(--warn-ink);font-size:13px;border-radius:8px;padding:10px 14px;margin-top:20px;line-height:1.7}
-
-/* 共通メニュー */
-nav.site{position:sticky;top:0;z-index:10;background:rgba(242,235,221,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:60px}
-nav.site .logo{font-weight:900;letter-spacing:.04em;text-decoration:none;margin-right:auto;font-size:17px}
-nav.site .links{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14px}
-nav.site .links a{text-decoration:none;padding:8px 0;color:var(--sub);flex:0 0 auto}
-nav.site .links a:hover,nav.site .links a[aria-current]{color:var(--ink)}
-nav.site .links a[aria-current]{border-bottom:2px solid var(--sea)}
-
-/* ヒーロー */
-.hero{min-height:min(88vh,760px);display:flex;flex-direction:column;justify-content:center;padding:80px 0 60px;position:relative}
-.hero .eyebrow{font-size:13px;letter-spacing:.28em;color:var(--sea);font-weight:700;margin:0 0 18px}
-.hero h1{font-size:clamp(52px,11vw,148px);line-height:.95;font-weight:900;letter-spacing:-.02em;margin:0}
-.hero h1 span{display:block}
-.hero h1 .m{color:var(--sea)}
-.hero .base{margin:28px 0 0;font-size:clamp(16px,1.8vw,20px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.hero .base::before{content:"";width:48px;height:2px;background:var(--sun)}
-.hero .tag{margin:12px 0 0;color:var(--sub)}
-.hero svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:60px}
-.scroll{position:absolute;right:max(5vw,20px);bottom:80px;font-size:11px;letter-spacing:.3em;color:var(--sub);writing-mode:vertical-rl}
-
-/* セクション共通 */
-section{padding:clamp(72px,10vw,128px) 0}
-/* 隣り合うセクションは背景色を分ける（ベージュ⇔ライトグレーを交互、About はアクセントの青） */
-.hero{background:var(--sec-white)}
-#mission{background:var(--gray)}
-#thought{background:var(--beige)}
-#service{background:var(--gray);--card:var(--beige)}
-#record{background:var(--beige);--card:var(--gray)}
-#instagram{background:var(--gray)}
-#contact{background:var(--beige)}
-.label{font-size:12px;letter-spacing:.3em;font-weight:700;color:var(--sea);margin:0 0 20px;display:flex;align-items:center;gap:12px}
-.label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
-h2{font-size:clamp(28px,4.4vw,48px);line-height:1.4;margin:0 0 28px;font-weight:900;letter-spacing:.01em}
-p{margin:0 0 1.2em;max-width:40em}
-.sub{color:var(--sub)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
-
-/* ミッション */
-.mission h2{font-size:clamp(26px,4.4vw,54px);line-height:1.4}
-.mission .stmt{font-size:clamp(18px,2.2vw,24px);font-weight:700;margin:0 0 16px}
-
-/* 考え */
-.thought p{font-size:17px}
-.thought h2{font-size:clamp(26px,3.4vw,40px)}
-.principle{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.principle span{border:1.5px solid var(--sea);color:var(--sea);border-radius:999px;padding:6px 20px;font-weight:700}
-
-/* サービス */
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
-.svc a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.svc a:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,42,53,.10)}
-.svc .ph{aspect-ratio:16/9;overflow:hidden;background:var(--sea2)}
-.svc .ph img{width:100%;height:100%;object-fit:cover}
-.svc .tx{padding:24px 24px 28px;display:flex;flex-direction:column;flex:1}
-.svc .kind{font-size:12px;letter-spacing:.18em;color:var(--sea);font-weight:700}
-.svc h3{font-size:24px;margin:4px 0 10px;line-height:1.4}
-.svc p{font-size:15px;color:var(--sub);margin:0 0 16px}
-.svc dl{margin:auto 0 18px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
-.svc dt{color:var(--sub)}
-.svc dd{margin:0;font-weight:700}
-.svc .more{font-weight:700;color:var(--sea)}
-.svc .more::after{content:" →"}
-
-/* 実績 */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:40px}
-.stats div{background:var(--card);padding:28px 20px;text-align:center}
-.stats b{display:block;white-space:nowrap;font-size:clamp(28px,3.6vw,46px);line-height:1.1;color:var(--sea);font-weight:900}
-.stats span{font-size:14px;color:var(--sub)}
-ul.track{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-ul.track li{padding:16px 0 16px 28px;border-bottom:1px solid var(--line);position:relative}
-ul.track li::before{content:"";position:absolute;left:4px;top:28px;width:10px;height:2px;background:var(--sun)}
-.src{font-size:12px;color:var(--sub);margin-top:16px}
-
-/* About */
-.about{background:var(--accent);color:#fff}
-.about .label{color:var(--sky)}
-.about .label::before{background:var(--sand)}
-.about .two{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:start}
-.about .photo{position:sticky;top:96px}
-.about .photo{position:relative}
-.about .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
-.about .photo .tbc{position:absolute;left:12px;top:12px}
-.about h2{margin-bottom:8px}
-.about .role{color:var(--sky);margin:0 0 24px}
-.about p{color:#f4f6f6}
-.about .tbc,.about p.note{color:var(--warn-ink)}
-.about p.ask{font-size:clamp(20px,2.4vw,26px);font-weight:900;color:#fff;margin:40px 0 20px;padding-top:32px;border-top:1px solid rgba(255,255,255,.25)}
-.about p.ask span,.about p.invite span{display:inline-block}
-.about p.invite{font-size:clamp(18px,2vw,22px);font-weight:900;color:#fff;margin-top:8px}
-.about p.invite::before{content:"";display:inline-block;width:28px;height:2px;background:var(--sand);vertical-align:middle;margin-right:12px}
-
-/* Instagram */
-.insta-box{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;margin-top:12px}
-.insta-box h2{margin-bottom:12px}
-.insta-box p{margin:0}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--sea);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px}
-.btn:hover{opacity:.9}
-.btn.ghost{background:transparent;color:var(--sea);border:1.5px solid var(--sea)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
-
-/* コンタクト */
-.contact-list{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
-.contact-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
-.contact-list b{font-size:18px}
-.contact-list p{margin:2px 0 0;font-size:14px;color:var(--sub)}
-
-footer{background:var(--gray);color:var(--sub);font-size:13px;padding:40px 0}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
-footer .fl{display:flex;flex-wrap:wrap;gap:6px 20px}
-footer a{text-decoration:none}
-footer a:hover{text-decoration:underline}
-footer .name{font-weight:900;color:var(--ink);font-size:16px;letter-spacing:.04em}
-
-@media(max-width:900px){
- .two,.about .two{grid-template-columns:minmax(0,1fr);gap:32px}
- .svc{grid-template-columns:minmax(0,1fr)}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- ul.track{grid-template-columns:minmax(0,1fr)}
- .scroll{display:none}
- .contact-list li{grid-template-columns:minmax(0,1fr)}
- .about .photo{max-width:360px;position:static}
- nav.site .links{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:0 18px;white-space:nowrap}
- nav.site .wrap{padding-top:8px}
- .hero{min-height:auto;padding:72px 0 96px}
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-
-<nav class="site" aria-label="サイト内">
- <div class="wrap">
-  <a class="logo" href="index.html">Hiroshi Mobility</a>
-  <div class="links">
-   <a href="index.html" aria-current="page">ホーム</a>
-   <a href="morb.html">morb</a>
-   <a href="personal-training.html">パーソナルトレーニング</a>
-   <a href="beach-collective/index.html">ビーチコレクティブ</a>
-   <a href="#contact">お問い合わせ</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="index.html">Hiroshi Mobility</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">メニュー</button>
+    <nav class="menu" id="menu" aria-label="サイト内">
+      <a href="index.html" aria-current="page">ホーム</a>
+      <a href="morb.html">morb</a>
+      <a href="personal-training.html">パーソナルトレーニング</a>
+      <a href="beach-collective/index.html">ビーチコレクティブ</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
   </div>
- </div>
-</nav>
-
-<header class="hero">
- <div class="wrap">
-  <p class="eyebrow">MOBILITY COACH HIROSHI</p>
-  <h1><span>Hiroshi</span><span class="m">Mobility</span></h1>
-  <p class="base">based in Zushi, Shonan</p>
-  <p class="tag">身体づくりは、動きづくりから。</p>
- </div>
- <span class="scroll" aria-hidden="true">SCROLL</span>
- <svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 30 Q75 10 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30" stroke="#386b80" stroke-width="1.5" fill="none" opacity=".35"/>
-  <path d="M0 44 Q100 26 200 44 T400 44 T600 44 T800 44 T1000 44 T1200 44" stroke="#c8b08a" stroke-width="1.5" fill="none" opacity=".6"/>
- </svg>
 </header>
 
 <main>
-
-<section class="mission" id="mission">
- <div class="wrap">
-  <p class="label">MISSION</p>
-  <h2>自分の身体を理解し、<br>自分で選び続けられる人を増やす。</h2>
-  <p class="sub">身体の小さな変化を察知し、状態に合わせて運動を変え、自分に必要な動きを選べるようになること。その「身体における自立」を支えます。</p>
- </div>
-</section>
-
-<section class="thought" id="thought">
- <div class="wrap two">
-  <div>
-   <p class="label">PHILOSOPHY</p>
-   <h2>身体の動きは、<br>才能ではなく<br>スキルである。</h2>
-  </div>
-  <div>
-   <p>僕は昔、自分は運動神経が悪いと思っていました。でも、後になって気づいたのは、運動ができなかったのではなく、身体の動かし方を知らなかっただけだということです。</p>
-   <p>運動というと、頑張ること、追い込むこと、正しいフォームを繰り返すことが評価されがちです。もちろん、それが必要な場面もあります。でも、健康のために身体を動かす人すべてが、競技者のように追い込む必要はありません。</p>
-   <p>大切なのは、自分の状態に気づくこと。その日の身体に合わせて、動き方を変えられること。そして、何歳になっても新しい動きを学び続けられることです。</p>
-   <p>だから、まず動きの質を高め、そのうえで一生にわたって動き続けるための筋力をつけていく。目指すのは、トレーナーに頼り続けることではなく、自分の身体を理解し、自分で選び続けられる状態です。</p>
-   <div class="principle" aria-label="大切にしていること"><span>気づく。</span><span>整える。</span><span>続ける。</span></div>
-  </div>
- </div>
-</section>
-
-<section id="service">
- <div class="wrap">
-  <p class="label">SERVICE</p>
-  <h2>3つのサービス</h2>
-  <p class="sub">毎朝オンラインで続ける、マンツーマンで深める、ビーチで仲間と遊ぶ。目的や生活に合わせて選べます。</p>
-  <div class="svc">
-   <a href="morb.html">
-    <div class="ph"><img src="images/morb-card.jpg" alt="マットの上で脚を開いて身体を動かすヒロシと「morb 自宅で手軽に100歳まで動ける身体作り」の文字" loading="lazy"></div>
-    <div class="tx">
-     <span class="kind">ONLINE COMMUNITY</span>
-     <h3>morb（モーブ）</h3>
-     <p>毎朝のモビリティで身体をチューニングするオンラインコミュニティ。ライブに参加できない日はアーカイブで。</p>
-     <dl><dt>配信</dt><dd>毎朝5:30〜</dd><dt>料金</dt><dd>月額2,000円（税込）</dd></dl>
-     <span class="more">morbについて</span>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="brand">Hiroshi<br>Mobility</h1>
+      <p class="place">based in Zushi, Shonan</p>
+      <p class="big">もっと自由に動ける自分に、<br>会いに行こう。</p>
+      <p class="lead">身体づくりは、動きづくりから。逗子・湘南のモビリティコーチ、ヒロシです。</p>
+      <a class="btn" href="#start">自分に合う始め方を選ぶ</a>
     </div>
-   </a>
-   <a href="personal-training.html">
-    <div class="ph"><img src="images/personal-training-card.jpg" alt="ジムでケーブルマシンを引く参加者の背中に手を添えて笑顔で指導するヒロシと「Personal Training あなたの身体に「最適な動き方」を提案」の文字" loading="lazy"></div>
-    <div class="tx">
-     <span class="kind">PERSONAL TRAINING</span>
-     <h3>パーソナルトレーニング</h3>
-     <p>湘南（逗子・葉山・鎌倉）とオンラインで、モビリティとストレングスを1対1で。英語・日本語どちらでも受けられます。</p>
-     <dl><dt>時間</dt><dd>1回60分</dd><dt>体験</dt><dd>¥3,000（初回相談＋約30分）</dd></dl>
-     <span class="more">概要と料金を見る</span>
+    <div class="photo"><img src="images/hiroshi-about.jpg" width="800" height="1000" alt="ビーチで参加者に動きを見せるモビリティコーチ ヒロシ" style="object-position:50% 45%"></div>
+  </div>
+</section>
+
+<section class="g">
+  <div class="wrap text">
+    <h2>最後に、夢中で身体を動かしたのはいつですか？</h2>
+    <p class="intro">床を転がる。ぶら下がる。バランスを崩して、笑いながらもう一度やってみる。子どもの頃は、回数もカロリーも数えずに、ただ動くことを楽しんでいたはずです。</p>
+    <p class="big">その感覚を、大人になった今、もう一度取り戻せるとしたら。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap text">
+    <h2>身体の動きは、才能ではなくスキルである。</h2>
+    <p class="intro">僕は昔、自分は運動神経が悪いと思っていました。でも、後になって気づいたのは、運動ができなかったのではなく、身体の動かし方を知らなかっただけだということです。</p>
+    <p style="margin-top:1.2em;color:var(--sub)">大切なのは、自分の状態に気づくこと。その日の身体に合わせて、動き方を変えられること。そして、何歳になっても新しい動きを学び続けられることです。</p>
+    <p class="big" style="margin-top:32px">だから僕のミッションは、「自分の身体を理解し、自分で選び続けられる人を増やす。」</p>
+  </div>
+</section>
+
+<section class="g" id="start">
+  <div class="wrap">
+    <h2>今の自分に合う始め方を、ひとつ選ぶ。</h2>
+    <p class="intro">どこから始めても大丈夫です。いちばん「やってみたい」と感じたものからどうぞ。</p>
+    <div class="grid">
+      <a class="card" href="morb.html">
+        <img src="images/morb-card.jpg" width="1280" height="720" alt="マットの上で脚を開いて身体を動かすヒロシと「morb 自宅で手軽に100歳まで動ける身体作り」の文字">
+        <div class="in"><h3>毎朝、自宅で続ける</h3><p>朝10分から。ライブでもアーカイブでも参加できるオンラインコミュニティ「morb（モーブ）」。</p><p class="meta">月額2,000円（税込）</p><span class="go">morbを見る</span></div>
+      </a>
+      <a class="card" href="personal-training.html">
+        <img src="images/personal-training-card.jpg" width="1280" height="720" alt="ジムで参加者の背中に手を添えて笑顔で指導するヒロシと「Personal Training あなたの身体に「最適な動き方」を提案」の文字">
+        <div class="in"><h3>1対1で深める</h3><p>その日の身体に合わせて組み立てる、パーソナルトレーニング。湘南とオンラインで受けられます。</p><p class="meta">体験 当日のご入会で実質無料</p><span class="go">パーソナルトレーニングを見る</span></div>
+      </a>
+      <a class="card" href="beach-collective/index.html">
+        <img src="images/beach-collective-card.jpg" width="1280" height="720" alt="ビーチでハイタッチして笑う参加者たちと「beach collective. ビーチで子供のように遊ぶコミュニティ」の文字">
+        <div class="in"><h3>仲間と、海で遊ぶ</h3><p>月に一度、湘南のビーチで遊びながら動くコミュニティ「beach collective」。初めての方も大歓迎です。</p><p class="meta">参加費無料</p><span class="go">ビーチコレクティブを見る</span></div>
+      </a>
     </div>
-   </a>
-   <a href="beach-collective/index.html">
-    <div class="ph"><img src="images/beach-collective-card.jpg" alt="ビーチでハイタッチして笑う参加者たちと「beach collective. ビーチで子供のように遊ぶコミュニティ」の文字" loading="lazy"></div>
-    <div class="tx">
-     <span class="kind">BEACH COMMUNITY</span>
-     <h3>beach collective</h3>
-     <p>「一緒に100歳まで遊び続ける仲間を」。湘南のビーチで、モビリティやアニマルフロー、遊びを通して身体を動かすコミュニティ。</p>
-     <dl><dt>開催</dt><dd>毎月第1土曜 9:00</dd><dt>参加費</dt><dd>無料</dd></dl>
-     <span class="more">開催日程を見る</span>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>一緒に動いてきた人たちの声</h2>
+    <div class="quotes">
+    <figure><blockquote>「先生の前向きな声掛けのおかげで、自分の弱い部分がネガティブなことではなく、伸び代だと思えることが出来、身体づくりを楽しめるようになりました。」</blockquote><figcaption>40代・女性</figcaption></figure>
+    <figure><blockquote>「フォームがキレイになるので、種目ごとのできる回数は減るけど、そこが、嬉しいし楽しいです。」</blockquote><figcaption>40代・女性</figcaption></figure>
+    <figure><blockquote>「オンラインパーソナルでちゃんと指導していただけるか不安でしたが、説明が本当にわかりやすく、オンラインでも全く問題ありませんでした。」</blockquote><figcaption>50代・女性</figcaption></figure>
     </div>
-   </a>
+    <p class="note">オンラインパーソナルを受けた方のアンケートから、原文のまま一部を抜粋しています。個人の感想です。</p>
+    <dl class="nums">
+      <div><dt>指導歴</dt><dd>5年</dd></div>
+      <div><dt>パーソナルセッション</dt><dd>6,000回+</dd></div>
+      <div><dt>パーソナルの再契約率</dt><dd>85%+</dd></div>
+      <div><dt>Instagramフォロワー</dt><dd>6万人+</dd></div>
+    </dl>
   </div>
- </div>
 </section>
 
-<section id="record">
- <div class="wrap">
-  <p class="label">TRACK RECORD</p>
-  <h2>トレーナーとしての実績</h2>
-  <div class="stats">
-   <div><b>5年</b><span>指導歴</span></div>
-   <div><b>6,000回+</b><span>パーソナルセッション</span></div>
-   <div><b>85%+</b><span>パーソナルの再契約率</span></div>
-   <div><b>6万人+</b><span>Instagramフォロワー</span></div>
+<section class="g">
+  <div class="wrap split">
+    <img src="images/personal-training.jpg" width="960" height="720" alt="ジムで参加者の動きを見ながら指導するヒロシ">
+    <div class="text">
+      <h2>ヒロシについて</h2>
+      <p class="intro">モビリティを専門とするフィットネスコーチ。解剖学・生体力学の知識をもとに、関節の可動性や身体のコントロール能力を高める「モビリティ」を指導しています。</p>
+      <p style="color:var(--sub)">運動初心者からアスリートまで、湘南とオンラインで、英語・日本語どちらでもセッションを行っています。フィットネスジムでは、会員数0名から85名以上への成長に貢献しました。</p>
+      <p style="color:var(--sub)">僕自身も、ひとりのムーブメントプラクティショナー（実践者）として、日々練習を重ねている途中です。教える人である前に、学び続ける人でいたい。</p>
+    </div>
   </div>
-  <ul class="track">
-   <li>120名以上の方のトレーニングをサポート</li>
-   <li>フィットネスジムの会員数 0名から85名以上への成長に貢献</li>
-   <li>オンラインコミュニティ「morb」を運営</li>
-   <li>「Nature Collective」とハイキングイベントを企画</li>
-   <li>湘南のビーチコミュニティ「beach collective」を開催</li>
-   <li>各地でワークショップを開催</li>
-  </ul>
-  <p class="src">出典：hiroshimobility.com（指導歴・人数・回数・再契約率）、Notion「自分について」（主な実績）。</p>
- </div>
 </section>
 
-<section class="about" id="about">
- <div class="wrap two">
-  <div class="photo">
-   <img src="images/hiroshi-about.jpg" alt="ビーチで参加者に動きを見せるモビリティコーチ ヒロシ">
+<section>
+  <div class="wrap text">
+    <h2>公園や海辺で、当たり前のように一緒に動いて遊ぶ。</h2>
+    <p class="intro">海外には、動くことそのものを学び、探求し、仲間と楽しむ「ムーブメントカルチャー」が広がっています。僕はこの文化を日本にも広めていきたいと思っています。</p>
+    <p style="margin-top:1.2em;color:var(--sub)">思い描いているのは、年齢も運動経験も違う人たちが、一緒に動いて遊んでいる風景です。「運動は苦手」と言っていた人が、昨日できなかった動きに、今日夢中になっている。そんな日常です。</p>
   </div>
-  <div>
-   <p class="label">ABOUT HIROSHI</p>
-   <h2>ヒロシ</h2>
-   <p class="role">モビリティコーチ｜逗子・湘南</p>
-   <p>モビリティを専門とするフィットネスコーチ。解剖学・生体力学の知識をもとに、関節の可動性や身体のコントロール能力を高める「モビリティ」を指導しています。単に筋肉を鍛えるだけでなく、身体本来の機能を引き出し、年齢を重ねても自由に動ける身体づくりをサポートしています。</p>
-   <p>運動初心者からアスリートまで数千回のトレーニング指導を行い、湘南とオンラインで、英語・日本語どちらでもセッションを行っています。Instagramではモビリティや身体の動かし方を発信し、オンラインコミュニティ「morb」の運営や、レッスン・イベントの企画など、モビリティを日常に広げる活動にも取り組んでいます。</p>
-   <p>「身体づくりは、動きづくりから」をコンセプトに、運動が苦手な方からアクティブなライフスタイルを楽しみたい方まで、幅広い方の健康と身体機能の向上をサポートしています。</p>
-   <p class="ask"><span>最後に、</span><span>夢中で身体を動かしたのは</span><span>いつですか？</span></p>
-   <p>床を転がる。ぶら下がる。バランスを崩して、笑いながらもう一度やってみる。子どもの頃は、回数もカロリーも数えずに、ただ動くことを楽しんでいたはずです。</p>
-   <p>その感覚を、大人になった今、もう一度取り戻せるとしたら。</p>
-   <p>海外には、動くことそのものを学び、探求し、仲間と楽しむ「ムーブメントカルチャー」が広がっています。僕はこの文化を日本にも広めていきたいと思っています。</p>
-   <p>思い描いているのは、公園や海辺で、年齢も運動経験も違う人たちが、当たり前のように一緒に動いて遊んでいる風景です。「運動は苦手」と言っていた人が、昨日できなかった動きに、今日夢中になっている。そんな日常です。</p>
-   <p>僕自身も、ひとりのムーブメントプラクティショナー（実践者）として、日々練習を重ねている途中です。教える人である前に、学び続ける人でいたい。</p>
-   <p>もし運動が苦手と思っていたり、身体を痛めてしまうような動き方をしている場合は、まだ自分に合った動きを見つけられていないだけなのかもしれません。</p>
-   <p class="invite"><span>その動きを、</span><span>一緒に探しに行きませんか？</span></p>
-  </div>
- </div>
 </section>
 
-<section id="instagram">
- <div class="wrap">
-  <p class="label">INSTAGRAM</p>
-  <div class="insta-box">
-   <div>
-    <h2>@hiroshi.mobility</h2>
-    <p class="sub">モビリティの知識、身体の見方、運動との付き合い方を発信しています。</p>
-   </div>
-   <a class="btn" href="https://www.instagram.com/hiroshi.mobility" target="_blank" rel="noopener">Instagramを見る</a>
+<section class="end">
+  <div class="wrap">
+    <h2>まだ出会っていない動きを、<br>一緒に探しに行きませんか？</h2>
+    <p class="intro">運動が苦手だと思っているなら、まだ自分に合った動きを見つけられていないだけなのかもしれません。</p>
+    <a class="btn" href="#start">自分に合う始め方を選ぶ</a>
+    <p class="more"><a class="link" href="contact.html">迷ったら相談する</a><a class="link" href="https://www.instagram.com/hiroshi.mobility" target="_blank" rel="noopener">Instagramを見る</a></p>
   </div>
- </div>
 </section>
-
-<section id="contact">
- <div class="wrap">
-  <p class="label">CONTACT</p>
-  <h2>お問い合わせ</h2>
-  <ul class="contact-list">
-   <li>
-    <div><b>パーソナルトレーニング・体験のご予約</b><p>体験（¥3,000）のお申し込みやご相談はこちらから。</p></div>
-    <a class="btn" href="https://hiroshimobility.com/contact" target="_blank" rel="noopener">お問い合わせフォーム</a>
-   </li>
-   <li>
-    <div><b>morbへの入会</b><p>お申し込み・お支払いは外部サービス「MOSH」で行います。</p></div>
-    <a class="btn ghost" href="https://mosh.jp/services/323421?openExternalBrowser=1" target="_blank" rel="noopener">入会ページへ</a>
-   </li>
-   <li>
-    <div><b>beach collectiveへの参加</b><p>参加費は無料。フォームからお申し込みください。</p></div>
-    <a class="btn ghost" href="https://forms.gle/Bhk26xNSKtZhkQmw7" target="_blank" rel="noopener">参加を申し込む</a>
-   </li>
-   <li>
-    <div><b>ワークショップ・イベント・取材などのご相談</b><p>ご依頼内容をフォームからお送りください。確認のうえ、メールでご連絡します。</p></div>
-    <a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSea1RXPHkSeTKzuN5i9My75qkWfYMe-YfG5Ku1GAEhd93_WXg/viewform" target="_blank" rel="noopener">相談フォームへ</a>
-   </li>
-  </ul>
- </div>
-</section>
-
 </main>
 
-<footer>
- <div class="wrap">
-  <span class="name">Hiroshi Mobility</span>
-  <div class="fl">
-   <a href="morb.html">morb</a>
-   <a href="personal-training.html">パーソナルトレーニング</a>
-   <a href="beach-collective/index.html">ビーチコレクティブ</a>
-   <a href="https://www.instagram.com/hiroshi.mobility" target="_blank" rel="noopener">Instagram</a>
+<footer class="site-foot">
+  <div class="wrap">
+    <nav aria-label="ページ下部">
+      <a href="index.html">ホーム</a>
+      <a href="morb.html">morb</a>
+      <a href="personal-training.html">パーソナルトレーニング</a>
+      <a href="beach-collective/index.html">ビーチコレクティブ</a>
+      <a href="contact.html">お問い合わせ</a>
+      <a href="https://www.instagram.com/hiroshi.mobility" target="_blank" rel="noopener">Instagram</a>
+      <a href="tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+    <small>© Hiroshi Mobility　based in Zushi, Shonan</small>
   </div>
-  <span>© Hiroshi Mobility ・ based in Zushi, Shonan</span>
- </div>
 </footer>
 
+<script src="assets/site.js"></script>
 </body>
 </html>
