@@ -51,6 +51,12 @@ h2+.grid,h2+.quotes,h2+.steps,h2+.checks,h2+.slider,h2+.faq,.intro+*{margin-top:
 .hero{padding:clamp(32px,5vw,64px) 0}
 .hero .photo{aspect-ratio:1; border-radius:16px; overflow:hidden}
 .hero .photo img{width:100%; height:100%; object-fit:cover}
+/* 写真を画面の右半分いっぱいに置き、ネイビーの背景に溶け込ませる */
+.hero.half{position:relative; overflow:hidden; display:flex; align-items:center; min-height:clamp(560px,46vw,760px)}
+.hero.half .wrap{position:relative; z-index:1; width:100%; grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero.half .photo{position:absolute; inset:0 0 0 auto; width:54%; aspect-ratio:auto; border-radius:0}
+.hero.half .photo img{object-position:50% 35%}
+.hero.half .photo::after{content:""; position:absolute; inset:0; background:linear-gradient(to right,#102a35 0,rgba(16,42,53,.86) 5%,rgba(16,42,53,.5) 13%,rgba(16,42,53,.18) 22%,rgba(16,42,53,0) 32%)}
 .hero .place{color:var(--sky); font-size:15px; margin-top:8px}
 .hero .big{margin-top:20px}
 .hero .lead{margin-top:16px; color:var(--sub); max-width:32em}
@@ -187,6 +193,10 @@ td.p{font-weight:700; font-size:20px}
   .hero .wrap,.split{grid-template-columns:minmax(0,1fr)}
   .hero .photo{order:-1; aspect-ratio:4/3}
   .hero .photo.whole{aspect-ratio:1}
+  .hero.half{flex-direction:column; min-height:0; padding-top:0}
+  .hero.half .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero.half .photo{position:relative; width:100%; aspect-ratio:1.1}
+  .hero.half .photo::after{background:linear-gradient(to top,#102a35 0,rgba(16,42,53,.82) 7%,rgba(16,42,53,.42) 18%,rgba(16,42,53,0) 34%)}
   .grid,.grid.two,.quotes,.steps{grid-template-columns:minmax(0,1fr)}
   .quotes.five{grid-template-columns:minmax(0,1fr)}
   .quotes.five figure:nth-child(n){grid-column:auto}
