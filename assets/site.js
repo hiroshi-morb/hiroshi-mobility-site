@@ -54,3 +54,14 @@ if (slider) {
   document.querySelector('.slide-prev').addEventListener('click', () => move(-1));
   document.querySelector('.slide-next').addEventListener('click', () => move(1));
 }
+
+// メソッドのピラミッド：画面に入ったら、下の段から順に出す
+const pyramid = document.querySelector('.rise');
+if (pyramid) {
+  const watcher = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    pyramid.classList.add('in');
+    watcher.disconnect();
+  }, { threshold: 0.3 });
+  watcher.observe(pyramid);
+}
